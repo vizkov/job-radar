@@ -162,7 +162,7 @@ def taper_warnings(roles: list[tuple[str, int, int]]) -> list[str]:
 
 
 BANK_TERM = "a Fortune 100 global financial and banking institution"
-DEFINED_BANK = r"fortune 100 global financial and banking institution"
+DEFINED_BANK = r"fortune 100 (?:global financial and banking institution|bank\b)"   # either form introduces "the bank"
 
 
 def ad_overlaps(text: str, jd: str) -> list[str]:
@@ -293,7 +293,7 @@ def tailored_issues(data: dict, career: Career) -> tuple[list[str], list[str]]:
                 break
             if re.search(r"\bthe bank\b", t, re.I):
                 errs.append(f"{doc}: \"the bank\" appears before \"{BANK_TERM}\" introduces it: keep an earlier line with "
-                            "the defined term (Key achievements P05, P10, P08 or P12), or spell the term out")
+                            "the defined term (Key achievements P05 or P10), or spell the term out")
                 break
     loc = data.get("location", "")
     if isinstance(loc, str) and re.search(r"relocation to\b", loc, re.I):

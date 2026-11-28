@@ -121,6 +121,8 @@ def test_the_bank_needs_the_defined_term_first():
     d["sections"].insert(0, {"heading": "Key achievements", "bullets": [
         {"source_id": "P05", "text": "Found four chained attack vectors in a Fortune 100 global financial and banking institution's platform."}]})
     assert not any("appears before" in e for e in cv_lint.tailored_issues(d, test_tailor.CAREER)[0])
+    d["sections"][0]["bullets"][0]["text"] = "Found four chained flaws in a Fortune 100 bank's payment platform."
+    assert not any("appears before" in e for e in cv_lint.tailored_issues(d, test_tailor.CAREER)[0])
 
 
 def test_cross_line_repeats_catch_the_profile_case():

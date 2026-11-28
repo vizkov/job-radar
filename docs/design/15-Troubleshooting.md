@@ -66,7 +66,7 @@ user's CV genuinely lacks something, tell them.
 
 ## The board has more than 2,000 cards
 `board_items()` (the session brief) and the board tools read at most 2,000 cards and 2,000 issues (`--limit 2000`). Beyond that the oldest are silently missing from
-the brief and from `set`. Archive finished cards (`board_sync.py archive` runs daily for Stage=Skipped), or raise the limit in `tools/session_brief.py` and `tools/board_sync.py`.
+the brief and from `set`. Archive finished cards (`board_sync.py archive` runs daily for Stage=Skipped and for Rejected cards older than 30 days), or raise the limit in `tools/session_brief.py` and `tools/board_sync.py`.
 
 ## A JD can't be fetched
 

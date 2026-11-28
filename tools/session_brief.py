@@ -10,8 +10,8 @@ What it does, in order:
   3. reads the Projects board via `gh`; logs stage changes you made by dragging cards
      (data/pipeline_log.jsonl) and flags applications with no movement for 14+ days
   4. starts `board_sync.py fill` in the background if new cards lack fields, and (once a day)
-     `board_sync.py archive` if any card is in Stage=Skipped
-  5. runs health checks: career docs, alert emails, scheduled runs, weekly review due,
+     `board_sync.py archive` if any card is in Stage=Skipped or Rejected
+  5. runs health checks: career docs, alert emails, scheduled runs,
      docs review due (after enough code changes)
   6. prints a short brief; Claude Code adds stdout to the session context
 
@@ -811,7 +811,7 @@ def main() -> int:
                 fill_note = start_fill(now)
             if any(i.get("stage") in ("Skipped", "Rejected") for i in items):
                 start_archive(now)
-        try:   # housekeeping: trim the JD packets of skipped and rejected roles once a day (tools/jd_cleanup.py); never stops the brief
+        try:   # housekeeping: trim the JD packets of skipped and rejected roles every 48 hours (tools/jd_cleanup.py); never stops the brief
             if cadence.is_due("jd_cleanup", now, ROOT):
                 import jd_cleanup
                 note = (note + "; " if note else "") + jd_cleanup.run(ROOT, now)

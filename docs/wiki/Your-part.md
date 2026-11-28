@@ -47,7 +47,7 @@ Two steps start it; Claude does the rest and pauses when it needs you. The few c
       titles and companies you want. Claude converts your CV into its own format and
       shows you the result to confirm nothing changed.
    2. **Let Claude manage your board.** Claude asks you to type
-      `! gh auth refresh -s project` into Claude Code (the only command you type in the whole setup).
+      `! gh auth refresh -s project` into Claude Code (the only command you type inside Claude Code during these steps).
       The `!` at the start tells Claude Code to run it as a command; it opens your browser to a
       GitHub page asking you to approve the **project** permission, where you click **Authorize**. `gh` is GitHub's official command-line tool, already
       logged in as you (that's how Claude saves to your repository). This adds the
@@ -56,10 +56,10 @@ Two steps start it; Claude does the rest and pauses when it needs you. The few c
       GitHub, and the login stays on your computer. To take it back later:
       GitHub → Settings → Applications → Authorized OAuth Apps → GitHub CLI → Revoke
       (this logs `gh` out entirely; log in again with `gh auth login` if you still need it).
-   3. **Two questions with a default of no.** Claude asks whether to let it read LinkedIn job
-      pages when scoring, and whether you want job-alert emails. Both are explained below
+   3. **Three questions with a default of no.** Claude asks whether to let it read LinkedIn job
+      pages when scoring, whether it may look up a missing posted date on LinkedIn, and whether you want job-alert emails. Both are explained below
       ([LinkedIn consent](#linkedin-consent-the-four-opt-ins),
-      [job-alert emails](#optional-job-alert-emails-linkedin-indeed-glassdoor)); say no to either and setup is still complete.
+      [job-alert emails](#optional-job-alert-emails-linkedin-indeed-glassdoor)); say no to any of them and setup is still complete.
 3. **Make the manual clicks** (checklist below). Claude tells you in chat when each one is due; the first, board auto-add, comes right after your board is created.
 
 The first run records everything currently open and puts only the strongest matches
@@ -120,7 +120,7 @@ dedicated mailbox, the worst case is that someone reads job alerts.
 | **No mailbox** | Nothing | No (you lose only roles that appear solely on LinkedIn, Indeed or Glassdoor) | Session checks only |
 
 **The Gmail connector is a separate access.** When you ask "did anyone reply?", Claude reads *your* Gmail in the session through the
-Gmail connector in Claude (you approve it once; read-only: it searches and reads, and never sends, labels or deletes). It can read a whole
+Gmail connector in Claude (you approve it once). Claude only searches and reads, and never sends, labels or deletes; that is Claude's rule, and the connector itself may offer more than reading. It can read a whole
 conversation, nothing about it goes through GitHub, and it works with any of the three choices above. It only runs while you have a session open.
 
 What the dedicated-mailbox option does: six times a day GitHub's servers log in to that mailbox and fetch the emails from
@@ -180,7 +180,7 @@ only LinkedIn uses are in [LinkedIn consent](#linkedin-consent-the-four-opt-ins)
   your computer is on, and new roles wait for you. What needs you: Claude scoring roles, filling in the board's
   details and checking your inbox happen when you open a Claude Code session.
 - **Where is my board?** Ask Claude "give me the link to my board". It's on your GitHub account under Projects.
-- **Does an employer see that I looked at their job?** Not in any way tied to you. The search reads public job lists
+- **Does an employer see that I looked at their job?** Not by name. Requests come from your computer or GitHub, so a site can log the address, and anything Claude opens in your Chrome is opened as your logged-in self. The search reads public job lists
   and pages, so a company's website may log the page request like any other visitor, with no name attached. An
   employer learns about you only from an application you submit yourself.
 - **What does the Claude in Chrome extension see?** It works in your real Chrome with your logins, so give it access only
@@ -188,7 +188,7 @@ only LinkedIn uses are in [LinkedIn consent](#linkedin-consent-the-four-opt-ins)
   email tabs out of the session. job-radar only asks it to open job pages and application forms.
 - **Does it change my settings without asking?** Almost never. The exception: about once a week it nudges the
   scoring weight of a job-title keyword by one small step when your own scores justify it, and tells you with a
-  one-line undo. Everything else (what to search, which countries, your CV) changes only after you say yes.
+  one-line undo. What to search, which countries and your CV change only after you say yes. Cards also move by fixed rules (a skip, a closed ad, no answer to an application), and a Skipped or Rejected role's tailored files are deleted: see [Board](Board.md).
 - **I'm not relocating / don't need a visa.** Tell Claude during setup: the sponsorship checks are written for someone relocating, so ask
   Claude to turn them off or adapt them for you.
 - **Is my CV going to the public project?** No. Your CV and everything personal live only in your private copy.

@@ -21,7 +21,7 @@ What the user sees is in [docs/wiki/Board.md](../wiki/Board.md). This page is ho
    `board_sync.py fill` copies it onto the card: see [where each card value comes from](#where-each-card-value-comes-from).
 5. `board_sync.py stale` labels roles no source has listed for `stale_days` as
    `possibly-closed` (and removes the label if they come back).
-6. **Archiving Skipped cards** (`board_sync.py archive`) is not in the Action: the Action's token has no
+6. **Archiving Skipped cards, and Rejected cards older than 30 days** (`board_sync.py archive`) is not in the Action: the Action's token has no
    access to the user's Project, so the session-start hook (`session_brief.start_archive`) runs it in the
    background at most once a day, capped at 40 cards a run. Archived cards leave `item-list`, so
    `find_item` (and `set`) can't see them until they're restored from the Project's Archived items.

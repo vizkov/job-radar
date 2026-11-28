@@ -26,14 +26,14 @@ The skills, and the tools each one runs:
 | `setup` | "set this up" | `refresh_registers.py`, `build_candidates.py`, `verify_boards.py`, `board_sync.py setup-project` (its CLI runs `setup_project()` for the Project and fields, then `apply_views()`) |
 | `consultant-brief` | "what's new?" | reads the session brief, `board_sync.py fill` if needed |
 | `score-roles` | "which of these fit me?" | `jd_prep.py`, then Claude writes `score.json`, then `jd_check.py score <ref> [<ref> …] --board` (give all refs in one call: they share one board read) |
-| `tailor-application` | "tailor my CV for X" | Claude writes `tailored.json`, `jd_check.py tailor`, `render_resume.py` |
+| `tailor-application` | "tailor my CV for X" | Claude writes `tailored.json`, `jd_check.py tailor`, the draft experiment (`draft_experiment.py`), `render_resume.py`, then `resume_diff.py` ([4.4](#44-tailoring-an-application-tailor-application)) |
 | `inbox-check` | brief has an `INBOX-CHECK` line, or the user asks whether anyone replied | `inbox_outcomes.py pending`, the Gmail connector (search and read only), `inbox_outcomes.py classify`; suggests, the user confirms, then `track` (see [4.10](#410-reading-replies-inbox-check)) |
 | `master-update` | a master document (`master_resume.md`, `cover_blocks.md`, `stories.md`) changed, by the user or by Claude | `consistency_check.py` on the masters and `master_drift.py`, then (only on the user's word, rule 12) two read-only subagents (master consistency auditor, cold reader); `cover_sync.py` and the masters-clear gate (`master_drift.py status`) are the only automatic steps; stale applications are rebuilt from the current masters once the masters are cleared (see [4.5](#45-when-the-master-documents-change-master-update)) |
 | `application-review` | "review my application", the user provides or updates CV/cover/STAR drafts; offered after `tailor-application`, run only on the user's word (CLAUDE.md rule 12) | `consistency_check.py`, then four read-only subagents (ATS, recruiter, consistency auditor, copy editor); Claude verifies their findings and reports ranked fixes in chat (no `review.md` is written) |
 | `domain-profile` | "target fintech", "which domains can I show?", masters changed, `setup` step 2b | quizzes the user in plain words about work the CV never mentions (`quiz.md` banks), writes the private `profile/domains.json` (domains, strength, evidence IDs, lead IDs, `not_claimed`); `tools/domain_profile.py validate` checks every ID against the masters and stamps their digest, `status` reports stale, `lead <sector>` gives tailoring the IDs to put first |
 | `sponsorship-check` | "will they sponsor?", roles recommended apply/maybe | reads the ad, applies country rules, checks registers, WebSearch/WebFetch on company pages (never LinkedIn/Indeed/Glassdoor); `tools/sponsorship.py record --board` |
 | `referrals` | "who do I know at …", a role recommended apply, an unanswered ask in the brief | `tools/referrals.py contacts/ask/result/route/pending`; messages to strangers are drafted in chat only, never saved to a file |
-| `post-discovery` | `discovery.linkedin_posts.enabled` at session start, "check LinkedIn posts", the user pastes a hiring post | `tools/post_leads.py queries/person/lead/add-role/stats`; Claude in Chrome reads post searches read-only; new roles become cards with the poster named |
+| `post-discovery` | `discovery.linkedin_posts.enabled` at session start, "check LinkedIn posts", the user pastes a hiring post | `tools/post_leads.py queries/person/lead/add-role/stats`; `sweep_plan.py` (the pass planner under the shared cap), `careers_queue.py`, `sweep_yield.py`; Claude in Chrome reads post searches read-only; new roles become cards with the poster named |
 | `apply-assist` | "help me apply to X" | Claude in Chrome; a Sonnet subagent types approved values; the user submits |
 | `track` | "I applied to X" | `board_sync.py set <ref> Stage=Applied` |
 | `tune-radar` | "stop showing X", "add company Y" | edits `profile/`, `radar.py --dry-run`, `build_candidates.py`, `verify_boards.py` |
@@ -70,8 +70,7 @@ errors become one-line notes, and it always exits 0.
    `data/pipeline_snapshot.json` from last time. Differences are cards the user dragged;
    they're appended to `data/pipeline_log.jsonl` with `by: "board"`. Then it saves the new
    snapshot.
-Before it, `auto_reject.run()` moves applications past `board.auto_reject_days` with no answer to Rejected ([5.4](05-4-Board-and-session-tools.md)).
-
+   Then `auto_reject.run()` moves applications past `board.auto_reject_days` with no answer to Rejected ([5.4](05-4-Board-and-session-tools.md)); its moves are reported in the brief.
 6. **`stale_applications()`**: cards in *Applied* whose last logged stage change is 14+
    days old → "follow-up due".
 7. **`start_fill()`**: when `_needs_fill(items)` finds something `fill` can set (a card with no Stage, or without a Country or
@@ -200,6 +199,7 @@ Session-start work that runs on its own timer or trigger and has no line in the 
 |---|---|---|
 | Tier-weight calibration (`calibrate.apply`; rewrites `profile/config.json` and prints an undo line) | At most weekly | `work/.last_calibration` |
 | Board archive (`board_sync.py archive`: moves Skipped and old Rejected cards out of the live board) | At most daily | `work/.last_archive` |
+| Auto-reject (`auto_reject.run()`: applications with no answer past `board.auto_reject_days`) | Each session, and as the last step of `inbox-check` | the mail-searched date per role; holds in `state/auto_reject_hold.json` |
 | Board fill (`board_sync.py fill`: Tier, Sponsor, Country fields on new cards) | When new cards lack fields, at most every 10 minutes | the fill lock (`FILL_LOCK`) |
 | Starting the GitHub run again | When `last_run_health` sees a skipped slot | `gh workflow run job-radar` |
 | Scheduled tasks on the user's Windows PC (not GitHub, not Claude; only while the PC is on) | `job-radar-workday` twice a day (`tools/run_workday_pc.ps1` → `tools/workday_pc.py`: fetches Workday boards the runner's address cannot, pushes `state/workday_jobs.json`; log `work/workday_pc.log`). `job-radar-trigger` every 2 hours (`tools/trigger_radar.ps1`: starts a radar run when none was created in the last 3 hours; log `work/trigger_radar.log`) | Failure shows as `workday|blocked` or "PC copy too old" in the status page; no stamp |
@@ -299,7 +299,7 @@ anywhere in the career docs as a whole word (`new_names()`, which catches invent
 any URL, email or phone number the user didn't write (`_planted()`); a skill not in the
 career docs as a whole word. It warns when a line is reworded so much (under 45% similar) that it may no
 longer say what the user did. If valid, it prints a before/after diff and writes
-`validated.sha256`, the SHA-256 of the exact file.
+`validated.sha256`, the SHA-256 of the exact file. It also refuses while the masters are not cleared (`master_drift.py status`), when a cover block is out of date with its sources, or when `cv_lint` reports an error.
 
 The `tailored.json` contract:
 
@@ -310,7 +310,9 @@ The `tailored.json` contract:
                "bullets": [{"source_id": "P/B/E/K id", "text": "1-450 chars, or no longer than its own master line"}]}],
  "skills": ["each must appear in the career docs"],
  "cover_letter": [{"source_id": "C/S id", "text": "1-450 chars, or no longer than its own master line", "label": "optional, 2-40 plain characters: this letter's run-in label for the block (master cover blocks have no titles, only candidate labels in their comment; cv_lint errors when a title-less body block has none)"}],
- "location": "optional per-copy header location; must start with the master CV's city and country"}
+ "location": "optional per-copy header location; must start with the master CV's city and country",
+ "dropped": "optional {master bullet id: reason} for a bullet left out",
+ "highlight": "optional phrases of the chosen Key achievements to print in bold"}
 ```
 
 `location` is the user's per-application decision (e.g. name the role's city when the master says "UK / EU"). `render_resume.py` and
@@ -320,7 +322,7 @@ Each `source_id` at most once, within the sections and within the cover letter. 
 items are exempt, since condensing a story is expected.
 
 **`render_resume.py`** refuses to run unless that hash matches the current file, so
-nothing edited after validation can be rendered. By default it writes only `resume.pdf` and
+nothing edited after validation can be rendered. A PDF render also needs the draft experiment (step 4b) unless `--text-only` or, on the user's word, `--skip-experiment` is given; the general resume needs none. Tailoring ends with `resume_diff.py`, the changes against the general resume. By default it writes only `resume.pdf` and
 `cover_letter.pdf` (the user's rule: two files per application; the Markdown text goes to
 `work/apps/<folder>/` for the reviewers, `--md` also puts it in the folder); `--docx` also writes
 `resume.docx` (one column, standard headings, no tables or images, which applicant tracking
@@ -332,7 +334,7 @@ systems parse reliably) when a form needs a Word upload. Name and contact detail
 Tailored applications are copies of master lines. If a master line changes (or a story gains a fact), the masters can start
 to contradict each other, and every earlier application is potentially stale. After **every** master change the skill runs
 `consistency_check.py` on the three masters and `tools/master_drift.py` (per application: `STALE` if the master files are newer than
-`resume.pdf`, `MISSING` ids, lines that `DIFFER` from the master; applications already applied to are listed as `SUBMITTED`, not checked), launches two read-only subagents (a master consistency auditor
+`resume.pdf`, `MISSING` ids, lines that `DIFFER` from the master; applications already applied to are listed as `SUBMITTED`, not checked), launches, on the user's yes, two read-only subagents (a master consistency auditor
 and a cold reader of the changed lines), verifies their findings against the pages, and rebuilds every unsent stale application from the current masters (but only once the masters are cleared: `master_drift.py clear` after the check found nothing left to fix; `jd_check.py tailor` refuses until then, so drafts are built from clean masters once, not re-patched for every small master edit)
 (`tailor-application` step 3, then `application-review`). Submitted applications are not re-rendered; the user is told which used a
 line that later changed. Reviewer claims about dates are usually wrong (CV dates belong to titles), and a claim stronger than its story

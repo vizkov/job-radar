@@ -7,17 +7,18 @@
 ## The whole system on one page
 
 job-radar is a set of Python scripts plus instructions for Claude, living in one git
-repo. Code runs in **three places** (plus one scheduled task on the user's PC, `tools/workday_pc.py`, which fetches the Workday boards that Cloudflare refuses to GitHub's runner and writes `state/workday_jobs.json` to the repo through the GitHub API; see 5.2 and 5.4), and they talk to each other only through files
+repo. Code runs in **three places** (plus two scheduled tasks on the user's PC: `tools/trigger_radar.ps1`, which starts a late radar run, and `tools/workday_pc.py`, which fetches the Workday boards that Cloudflare refuses to GitHub's runner and writes `state/workday_jobs.json` to the repo through the GitHub API; see 5.2 and 5.4), and they talk to each other only through files
 committed to the repo and through GitHub (issues, the board).
 
 ```
  ┌──────────────── 1. GitHub Actions (GitHub's servers, no human) ────────────────┐
  │ radar.yml, 6x a day                                                            │
  │   fetch_alert_emails.py ─▶ .alert_mail/*.eml   (one of two steps with the mail secret)│
- │   fetch_application_mail.py ─▶ .app_mail/ ─▶ app_mail.py ingest ─▶ state/application_mail.jsonl │
+ │   fetch_application_mail.py ─▶ .app_mail/ (ingested after the status step)       │
  │   radar.py ─▶ poll sources ─▶ filter ─▶ match ─▶ dedupe ─▶ new? ─▶ tier/sponsor│
  │           ─▶ data/matches.csv, state/*, digests/status.md, state/board_queue   │
  │   board_sync.py roles|stale|status ─▶ GitHub issues (labels) ─────────┐        │
+ │   app_mail.py ingest ─▶ state/application_mail.jsonl                          │
  │   git commit + push (state, digests, matches)                         │        │
  │ verify.yml, monthly: verify_boards.py ─▶ boards.json                  │        │
  │ registers.yml, weekly: refresh_registers.py ─▶ data/registers/        │        │
@@ -123,14 +124,14 @@ doesn't match `PRIVATE`.
 | `issue_map.json` | `{ref: issue number}` | `board_sync.py roles`, `backfill-map` | `radar.py` (stale check), `board_sync.py stale` |
 | `stale_roles.json` | `{stale: [refs], alive: [refs]}` from the latest healthy run | `radar.py` | `board_sync.py stale` |
 | `stale_flagged.json` | Refs currently labelled `possibly-closed` | `board_sync.py stale` | `board_sync.py stale` |
-| `inbox_checked.json` | Per role, the day its mail was last searched and read: the next `inbox-check` search starts there, so no run re-reads old mail | `inbox_outcomes.py mark_checked` (CLI `checked`) | `inbox_outcomes.py pending` |
-| `inbox_seen.json` | IDs of every email the Gmail inbox check has already read (suggested or not), so none is read twice | `inbox_outcomes.py add_seen` (CLI `seen`) | `inbox_outcomes.py seen_ids` |
+| `inbox_checked.json` | Per role, the day its mail was last searched and read: the next `inbox-check` search starts there, so no run re-reads old mail | `inbox_hook.py`, `inbox_outcomes.py mark_checked` (CLI `checked`) | `inbox_outcomes.py pending` |
+| `inbox_seen.json` | IDs of every email the Gmail inbox check has already read (suggested or not), so none is read twice | `inbox_hook.py`, `inbox_outcomes.py add_seen` (CLI `seen`) | `inbox_outcomes.py seen_ids` |
 | `workday_jobs.json` | `{board url: {fetched_at, jobs}}`: Workday jobs fetched from the user's PC, title-filtered | `tools/workday_pc.py` (GitHub contents API) | `AtsSource` via `workday_cache.py` |
 | `workday_tried.json` | `{board url: last attempt time}`, so the next run tries the least recently tried Workday boards first | `AtsSource` (`fetch_workday_boards`) | the same |
 | `sweep_yield.jsonl` | One line per finished post search or careers read, with roles found and added | `post_leads.py searched`, `careers_queue.py done` | `tools/sweep_yield.py report` |
 | `chrome_careers.json` | Per company the radar cannot read: when Claude last read its careers page in Chrome, how many runs, the search URL that worked, a note | `tools/careers_queue.py` (`done`, `url`) | `careers_queue.py`, `tools/sweep_plan.py` |
 | `linkedin_company_ids.json` | LinkedIn's numeric company id per normalised company name, for the post-search "posts written by employees" filter | `post_leads.py company-id` (`set_company_id`) | `post_leads.py` (`search_url`) |
-| `state/cadence.jsonl` | When each recurring cadence job last finished (UTC): an append-only ledger, committed and merged with `merge=union`, so a job done on one device shows as done on the other; `jd_cleanup` alone is stamped in the local `work/.cadence.json`. Read by the brief's CADENCE block ([page 4](04-Claude-session.md#cadence-the-recurring-jobs)) | `tools/cadence.py done <job>` (Claude, or `jd_cleanup.py` itself) |
+| `state/cadence.jsonl` | When each recurring cadence job last finished (UTC): an append-only ledger, committed and merged with `merge=union`, so a job done on one device shows as done on the other; `jd_cleanup` alone is stamped in the local `work/.cadence.json`. | `tools/cadence.py done <job>` (Claude, or `jd_cleanup.py` itself) | the brief's CADENCE block ([page 4](04-Claude-session.md#cadence-the-recurring-jobs)) |
 
 ### Output (`data/`, `digests/`)
 
@@ -138,9 +139,10 @@ doesn't match `PRIVATE`.
 |---|---|---|---|
 | `data/matches.csv` | One row per new role ever found: ref, date, company, title, location, countries, url, source, posted, on_list, tier, score, score_reasons, uk/nl sponsor, also_on, ats, ats_slug, external_id, and three columns that are blank for the daily run: `poster` and `poster_url` (the LinkedIn author of the hiring post the role came from, set by `post_leads.py add-role`; `board.row_payload` prints them as a "Posted by" line) and `origin` (how the role arrived: `manual` for a hand-added role that passed the filters, `manual-override:<reasons>` when the user overrode a filter; set by `jobradar/intake.py`, only recorded, nothing reads it back) | `radar.py: append_matches()` (the extra columns come from `raw["row_extra"]` and `raw["origin"]`) | `jd_prep.py`, `session_brief.py`, `board_sync.py` (Posted fallback), Claude |
 | `data/scores.jsonl` | One JSON line per scored role: fit_score, recommendation, blockers, missing requirements, summary, injection flag | `jd_check.py score` | `session_brief.py`, `jd_prep.py` (skip scored), `cv-review` |
-| `data/pipeline_log.jsonl` | Every stage change: `{ref, field, value, by: claude|board, at, from?, note?}` | `board_sync.py set`, `session_brief.py` | `session_brief.py` (follow-ups) |
+| `data/pipeline_log.jsonl` | Every stage change: `{ref, field, value, by: claude|board|auto, at, from?, note?}` | `board_sync.py set`, `session_brief.py` | `session_brief.py` (follow-ups) |
 | `state/dropped_alerts.csv`, `state/alert_hits.csv` | Alert listings the filters dropped (first/last seen, company, title, location, every failing filter) and every LinkedIn alert listing with the alert that found it; rows expire after 45 days | `radar.py` (`write_dropped_log`, `write_alert_hits`) | read by Claude when auditing the filters |
 | `state/application_mail.jsonl`, `state/application_mail_status.json` | Emails about roles applied to (sender, subject, date, thread id, type, matched role; acknowledgements as `{ack, at, how}` rows) and when the scan last ran and whether it worked | `tools/app_mail.py ingest` (in the Action) | `tools/app_mail.py`, `session_brief.py` |
+| `state/auto_reject_hold.json` | Applications the user said to keep waiting on (`ref`, note) | `tools/auto_reject.py hold` | `tools/auto_reject.py` |
 | `data/post_leads.jsonl`, `data/post_people.jsonl`, `state/post_queries.json` | LinkedIn hiring posts logged (`{id, post_url, author, author_url, reposter, company, title, location, posted, status: new|known|stale|job_board|added, ref, …}`), recruiters and managers worth re-reading, and when each post search last ran | `tools/post_leads.py` | `tools/post_leads.py` |
 | `data/referrals.jsonl` | Every referral ask and answer: `{ref, person, relation?, channel?, status: asked|referred|declined|no_reply|finding|none|not_needed, note, at}` | `tools/referrals.py` | `tools/referrals.py`, `session_brief.py` (reminders) |
 | `data/sponsorship.jsonl` | One checked sponsorship verdict per role, with evidence and URLs | `tools/sponsorship.py record` | `sponsorship.py company` (reuse), Claude |

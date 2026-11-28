@@ -2,7 +2,7 @@
 
     python tools/sweep_plan.py [--urls]     # the companies for this pass (marks nothing)
 
-The user's rule (2026-10-13): the cap was there for a reason, so LinkedIn post searches and Chrome careers reads share it (`max_searches`, 10),
+The user's rule (2026-10-13): the cap was there for a reason, so LinkedIn post searches and Chrome careers reads share it (`max_searches`),
 split by kind of company: 3 product dream companies, 3 consulting dream companies, 2 other companies the user knows someone at, 2 other companies
 whose jobs only a Chrome read can reach (`sweep_quotas`). Slots a category cannot fill (a short list, a company the radar already reads) flow
 to the next category in that order.

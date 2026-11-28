@@ -9,18 +9,19 @@
 These are design limits, not settings. `CLAUDE.md` repeats them as rules for Claude (its rule 4 is the source Claude follows; this page is the one place in the design docs that lists the LinkedIn exceptions, and other pages link here).
 
 - Log in to LinkedIn or any job portal with the user's credentials.
-- Scrape LinkedIn, Indeed or Glassdoor (their terms forbid it; their alert emails are
-  read instead). A third opt-in exception (`discovery.linkedin_posts.enabled`): at the start of a session Claude in Chrome may read LinkedIn post-search results and known
-  recruiters' posts in the user's own logged-in browser, capped by `max_searches`, `max_scrolls` and
-  `max_people_per_session`, read-only, never from the daily Action. Same breach of LinkedIn's terms, same
-  user-accepted risk (CLAUDE.md rule 4c). `jd_prep.py` refuses those domains in code (`NEVER_FETCH`). One opt-in
-  exception (`referrals.linkedin_lookup`, off by default): when the user is about to apply to one
-  role and asks, Claude in Chrome may read LinkedIn people-search results in the user's own
-  logged-in browser to find a recruiter or hiring manager. Read-only, a few searches, never
-  connects or messages. It still breaches LinkedIn's terms (any automated access); the user
-  accepted that risk for their own account. A second exception, standing (`scoring.linkedin_job_pages`, `CLAUDE.md` rule 4a): `score-roles` has Claude in Chrome read **one** LinkedIn job page at a time
-  for a role already on the list, saving only the description text; no search pages, no loops, no clicking.
-  `jd_prep.py` itself still never fetches LinkedIn. A fourth, narrow one (`scoring.linkedin_date_lookup`, default false, `CLAUDE.md` rule 4d): when a role has no posted date, Claude may open one LinkedIn job search for that company and title (at most 3 a session) and read only the matching listing's date and location. The user-facing list of all these uses, with how to turn each off, is [LinkedIn consent](../wiki/Your-part.md#linkedin-consent-the-four-opt-ins) in the user guide.
+- Scrape LinkedIn, Indeed or Glassdoor (their terms forbid it; their alert emails are read instead). `jd_prep.py` refuses
+  those domains in code (`NEVER_FETCH`). There are four opt-in exceptions (`CLAUDE.md` rule 4), each read-only in the user's
+  own logged-in Chrome, never from the daily Action. Each still breaches LinkedIn's terms; the user accepted that risk for
+  their own account.
+  - (a) Job pages (`scoring.linkedin_job_pages`): `score-roles` reads **one** job page at a time for a role already on the
+    list, saving only the description text; no search pages, no loops.
+  - (b) Referral lookups (`referrals.linkedin_lookup`, off by default): people-search results for one company and one role
+    when the user asks; never connects or messages.
+  - (c) Hiring posts (`discovery.linkedin_posts.enabled`): post-search results and known recruiters' posts at session start
+    or when asked, capped by `max_searches`, `max_scrolls` and `max_people_per_session`.
+  - (d) Posted date (`scoring.linkedin_date_lookup`, off by default): one job search for a company and title when the date
+    is missing, at most 3 a session, reading only that listing's date and location.
+  The user-facing list, with how to turn each off, is [LinkedIn consent](../wiki/Your-part.md#linkedin-consent-the-four-opt-ins) in the user guide.
 - Submit an application. `apply-assist` may pre-fill a form in the user's Chrome, page
   by page after they approve the values; the final Submit is always the user's click.
 - Email or message anyone on the user's behalf.
@@ -42,7 +43,7 @@ These are design limits, not settings. `CLAUDE.md` repeats them as rules for Cla
 | Risk | Defence | Where |
 |---|---|---|
 | Names of people who help the user get published | Kept only in `profile/network.csv` and `data/referrals.jsonl`, both private (never on the publish allowlist) | `tools/public_template.py` |
-| Claude contacts them | Claude only drafts; the user sends every message. No lookups on Indeed/Glassdoor; LinkedIn only as in rule 4 (a) and (b) | `referrals` skill, `CLAUDE.md` rules 3–4 |
+| Claude contacts them | Claude only drafts; the user sends every message. No lookups on Indeed/Glassdoor; LinkedIn only as in rule 4 (b) | `referrals` skill, `CLAUDE.md` rules 3–4 |
 
 ### 2. The mailbox password leaks
 

@@ -397,8 +397,8 @@ people who work at the company are reported as warm routes; job-board reposts ar
 ### Post discovery (`post-discovery`)
 
 The job boards only show formal postings; recruiters and hiring managers often announce a role in a LinkedIn post (or repost a colleague's) first.
-With `discovery.linkedin_posts.enabled`, Claude runs a capped, read-only sweep in the user's own logged-in Chrome: `post_leads.py queries`
-prints the next post searches (rotated through titles x places so each session covers new ground), and `person next` lists recruiters and
+With `discovery.linkedin_posts.enabled`, Claude runs a capped, read-only sweep in the user's own logged-in Chrome: `sweep_plan.py`
+prints the pass (company post searches and careers-site reads under one cap, least recently covered first), and `person next` lists recruiters and
 managers whose own posts are worth re-reading. Claude scrolls up to `max_scrolls` per search, sorts posts into a person hiring, a job-board
 repost, or noise, **follows a repost to the original post** (the original's date and author, not the reposter's), checks the author's
 current employer, and confirms the role on the company's own careers page. `post_leads.py lead` logs each post and says whether the

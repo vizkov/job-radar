@@ -104,10 +104,13 @@ changed or removed since that CV was last reviewed. Offer an update **in one lin
 - the headline or a Profile line changed.
 
 Wording polish alone is not worth an offer: run `python tools/master_drift.py general-done` and say nothing more. On the user's
-yes: rebuild its `tailored.json` from the current masters (same rules as `tailor-application`, no job ad, no cover letter), then
-`python tools/jd_check.py tailor <absolute path to profile/general-resume>` and `python tools/render_resume.py <same path>`
-(no draft experiment: there is no ad), check it is 2 pages, show what changed, then `general-done` and commit. On a no, run
-`general-done` so the same lines are not offered again. Never update it unasked; reviews of it need their own yes (rule 12).
+yes: run `python tools/general_resume.py build`. It copies the master lines word for word into `tailored.json`, validates,
+renders and prints the differences and page count; **never edit `tailored.json` by hand**. Which lines appear is
+`settings.json` in that folder (add or remove IDs there when the user chooses; a new folder: `general_resume.py init`).
+Not two pages: propose trims, and record each one the user approves with `general_resume.py shorten <ID> "..."` (it is
+dropped by itself when that master line changes; never drop a line for page fit). Then show what changed, `general-done` and
+commit. On a no, run `general-done` so the same lines are not offered again. Never update it unasked; reviews of it need
+their own yes (rule 12).
 
 ## Guardrails
 - Never invent experience to make documents agree (rule 2); rephrase, drop or ask.

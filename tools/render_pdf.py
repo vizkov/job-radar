@@ -221,7 +221,8 @@ def page(css_extra: str, body: str, title: str = "") -> str:
 
 def experience_structure(career) -> list[dict]:
     """Companies and roles in master order: [{'company','city','dates','desc_ctx','roles':[{'title','company','dates','ctx'}]}]."""
-    ctxs: list[str] = []
+    ctxs: list[str] = [h for h in career.experience_headings                 # a company heading counts even with
+                       if not h.startswith(("Projects", "Volunteering"))]    # no bullet of its own
     for it in career.items.values():
         if it.id.startswith("B") and it.context and not it.context.startswith(("Projects", "Volunteering")) \
                 and it.context not in ctxs:

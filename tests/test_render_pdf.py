@@ -147,3 +147,16 @@ def test_cv_and_letter_use_only_the_three_type_sizes():
     for h in (rp.resume_html(DATA, career(), CONTACT), rp.cover_html(DATA, career(), CONTACT, "Engineer", "ExampleCo")):
         sizes = re.findall(r"font-size:\s*([\d.]+)(pt|em)", h)
         assert sizes and all(float(n) in allowed if unit == "pt" else float(n) == 1 for n, unit in sizes), sizes
+
+
+def test_a_company_heading_survives_without_a_bullet_of_its_own():
+    c = career()
+    del c.items["B01"]
+    c.experience_headings = ["ExampleSec (formerly Acme) — Leeds — Jan 2021 to Present",
+                             "Staff Consultant — ExampleSec — Jan 2024 to Present", "Associate — Acme — Jan 2021 to Dec 2023",
+                             "Volunteering — Helpers — 2023"]
+    blocks = rp.experience_structure(c)
+    assert blocks[0]["company"] == "ExampleSec (formerly Acme)" and blocks[0]["city"] == "Leeds"
+    assert [r["title"] for r in blocks[0]["roles"]] == ["Staff Consultant", "Associate"]
+    assert not any(r["title"] == "Volunteering" for b in blocks for r in b["roles"])
+

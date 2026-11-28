@@ -83,7 +83,7 @@ freshest Tier 1 roles, since applying early matters to this user.
 - Tools (all have `--help`; `tools/manual.py` lists them): `radar.py`, `verify_boards.py`, and in `tools/`: `board_sync.py`,
   `jd_prep.py`, `jd_check.py`, `jd_dupes.py` (read-only: same ad on several cards; informs only), `jd_cleanup.py`,
   `render_resume.py`, `resume_diff.py` (tailored vs general CV: last step of every tailoring hand-over), `consistency_check.py`,
-  `cv_lint.py` (rules: `.claude/skills/tailor-application/writing-rules.md`), `master_drift.py`, `cover_sync.py`,
+  `cv_lint.py` (rules: `.claude/skills/tailor-application/writing-rules.md`), `master_drift.py`, `general_resume.py`, `cover_sync.py`,
   `draft_experiment.py`, `domain_profile.py`, `add_role.py`, `post_leads.py`, `sweep_plan.py`, `sweep_yield.py`, `careers_queue.py`, `refresh_registers.py`, `register_check.py`,
   `auto_reject.py`, `inbox_outcomes.py`, `fetch_application_mail.py` + `app_mail.py` (ledger `state/application_mail.jsonl`:
   the brief's **MAIL** lines), `build_candidates.py`, `discover_boards.py` (proposals only), `public_template.py`.
@@ -100,7 +100,8 @@ freshest Tier 1 roles, since applying early matters to this user.
 - **Masters:** after a change, offer `master-update` (rule 12). Clear with `python tools/master_drift.py clear` only after a
   check with nothing left to fix, or on the user's word if they decline; `jd_check.py tailor` refuses until then. A story or
   CV change also means reviewing the blocks `cover_sync.py status` lists, then `done`. Offer the general resume
-  (`profile/general-resume/`) an update when new master lines matter for it (`master_drift.py general`).
+  (`profile/general-resume/`) a rebuild when new master lines matter for it (`master_drift.py general`); it is built from the
+  master by `general_resume.py`, never edited by hand.
 - `profile/application_answers.json` holds standing form answers: `apply-assist` reads it first and saves new ones.
 - `languages` in config: an ad written in or requiring another language is a `language` blocker (a hint: read the text).
 - Board views are code (`VIEWS` in `tools/board_sync.py`): `design-diff` shows drift, `views` restores; relay the clicks it

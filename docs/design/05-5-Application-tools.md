@@ -180,6 +180,12 @@ the master CV lines (P/B/K/E) with `master_lines.json` in that folder (`cv_finge
 removed ids; `general-done` records the current lines (`general_done()`). The `master-update` skill judges the list and offers a rebuild.
 `render_resume.py` asks no draft experiment for this folder, because there is no job ad.
 
+`tools/general_resume.py build` writes that folder's `tailored.json` from the master (`compose()`): `settings.json` lists the
+sections' line IDs, the skills and highlight phrases, and `shorten` entries (approved shorter wording plus the fingerprint of
+the master line it was cut from). A shortening whose line changed is dropped and reported; an ID the master lost stops the
+build. It then runs `jd_check.py tailor` and `render_resume.py`, prints the differences from the previous build and fails
+unless the PDF is two pages (`page_count()`). `shorten` records a trim; `init` makes `settings.json` from a `tailored.json`.
+
 ## `tools/cv_lint.py`: form and section rules for CV and letter text
 
 Used by `jd_check.py tailor` (errors fail validation) and by `master-update` (`python tools/cv_lint.py master`). No LLM. The rules are in `.claude/skills/tailor-application/writing-rules.md`; this is the pattern-matching half.

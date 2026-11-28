@@ -293,7 +293,7 @@ def tailored_issues(data: dict, career: Career) -> tuple[list[str], list[str]]:
                 break
             if re.search(r"\bthe bank\b", t, re.I):
                 errs.append(f"{doc}: \"the bank\" appears before \"{BANK_TERM}\" introduces it: keep an earlier line with "
-                            "the defined term (Key achievements P05 or P10), or spell the term out")
+                            "the defined term (Key achievements P05), or spell the term out")
                 break
     loc = data.get("location", "")
     if isinstance(loc, str) and re.search(r"relocation to\b", loc, re.I):

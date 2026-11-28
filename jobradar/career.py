@@ -40,6 +40,7 @@ class Career:
     contact: dict[str, str] = field(default_factory=dict)
     items: dict[str, Item] = field(default_factory=dict)
     raw_text: str = ""  # all documents, comments removed; used for "is this skill mine?" checks
+    experience_headings: list[str] = field(default_factory=list)  # every "## " line under "# Experience", with or without bullets
 
     def has(self, item_id: str) -> bool:
         return item_id in self.items
@@ -128,6 +129,8 @@ def load_career(folder: Path | None = None) -> Career:
             section, context = line[2:].strip(), ""
         elif line.startswith("## "):
             context = line[3:].strip()
+            if section == "Experience":
+                career.experience_headings.append(context)
         elif m := _LINE_ID.match(line):
             _add(career, Item(m.group(1), m.group(2), section, context), resume.name)
     for name in ("stories.md", "cover_blocks.md"):

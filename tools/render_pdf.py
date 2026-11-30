@@ -230,9 +230,12 @@ def experience_structure(career) -> list[dict]:
     parsed = [(c, [p.strip() for p in c.split(" — ")]) for c in ctxs]
     role_companies = {base(p[1]) for _, p in parsed if len(p) >= 3}
     blocks: list[dict] = []
-    for ctx, p in parsed:
-        if len(p) == 3 and base(p[0]) in role_companies and not any(b["company"] == p[0] for b in blocks):
+    for n, (ctx, p) in enumerate(parsed):
+        heads_roles = n + 1 < len(parsed) and len(parsed[n + 1][1]) == 2      # "Title — dates" roles follow it
+        if len(p) == 3 and (base(p[0]) in role_companies or heads_roles) and not any(b["company"] == p[0] for b in blocks):
             blocks.append({"company": p[0], "city": p[1], "dates": p[2], "desc_ctx": ctx, "roles": []})
+        elif len(p) == 2 and blocks:           # title — dates: a role under the company heading above it
+            blocks[-1]["roles"].append({"title": p[0], "company": "", "dates": p[1], "ctx": ctx})
         elif len(p) == 4:                      # title — company — city — dates: its own company block
             blocks.append({"company": p[1], "city": p[2], "dates": p[3], "desc_ctx": None,
                            "roles": [{"title": p[0], "company": "", "dates": "", "ctx": ctx}]})

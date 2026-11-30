@@ -8,6 +8,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import render_pdf as rp  # noqa: E402
+import cv_lint
 from jobradar.career import Career, Item  # noqa: E402
 
 CONTACT = {"name": "Alex Example", "email": "alex@example.com", "phone": "+44 1234 567890",
@@ -160,3 +161,15 @@ def test_a_company_heading_survives_without_a_bullet_of_its_own():
     assert [r["title"] for r in blocks[0]["roles"]] == ["Staff Consultant", "Associate"]
     assert not any(r["title"] == "Volunteering" for b in blocks for r in b["roles"])
 
+
+def test_roles_named_by_title_and_dates_sit_under_the_company_heading():
+    c = career()
+    c.experience_headings = ["ExampleSec — Leeds — Jan 2021 to Present", "Staff Consultant — Jan 2024 to Present",
+                             "Consultant — Jan 2021 to Dec 2023"]
+    c.items = {}
+    blocks = rp.experience_structure(c)
+    assert [b["company"] for b in blocks] == ["ExampleSec"]
+    assert [(r["title"], r["dates"]) for r in blocks[0]["roles"]] == [
+        ("Staff Consultant", "Jan 2024 to Present"), ("Consultant", "Jan 2021 to Dec 2023")]
+    assert cv_lint.is_company_level(c.experience_headings[0], c.experience_headings)
+    assert not cv_lint.is_company_level(c.experience_headings[1], c.experience_headings)

@@ -214,3 +214,9 @@ def test_static_profile_demands_the_master_lines_unchanged(monkeypatch):
 
 def test_static_profile_is_off_without_the_setting():
     assert cv_lint.static_profile() is False   # tests run against examples/, which does not set it
+
+
+def test_long_sentence_is_found_for_master_cover_blocks():
+    long = "I " + "tested " * 40 + "it."
+    assert cv_lint.long_sentences("Short one. " + long) == [long]
+    assert not cv_lint.long_sentences("word " * 40)

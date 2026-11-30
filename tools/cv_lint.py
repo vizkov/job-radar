@@ -127,7 +127,16 @@ def skill_issues(sid: str, text: str, label: str) -> list[str]:
 
 def is_company_level(ctx: str, contexts: list[str]) -> bool:
     name = re.sub(r"\s*\(.*?\)", "", ctx.split(" — ")[0]).strip()
+    after = contexts[contexts.index(ctx) + 1:] if ctx in contexts else []
+    if len(ctx.split(" — ")) >= 3 and after:
+        following = next((c for c in after if c != ctx), "")
+        if len(following.split(" — ")) == 2:      # "Company — City — dates" followed by "Title — dates" roles
+            return True
     return any(c != ctx and len(c.split(" — ")) >= 3 and name and name in c.split(" — ")[1] for c in contexts)
+
+
+def long_sentences(text: str, limit: int = 40) -> list[str]:
+    return [s for s in re.split(r"(?<=[.!?])\s+", text) if len(s.split()) > limit]
 
 
 def master_issues(career: Career) -> tuple[list[str], list[str]]:
@@ -137,6 +146,9 @@ def master_issues(career: Career) -> tuple[list[str], list[str]]:
             e, w = line_issues(sid, it.text)
             errs += e
             warns += w
+        if sid[0] == "C":   # a letter copies these, and a letter sentence over 40 words is an error
+            for sent in long_sentences(it.text):
+                errs.append(f"[{sid}] has a sentence of {len(sent.split())} words (limit 40): split it: \"{sent[:60]}...\"")
         if sid[0] == "K":
             label = it.text.split(":", 1)[0]
             errs += skill_issues(sid, it.text, label)
@@ -248,8 +260,7 @@ def tailored_issues(data: dict, career: Career) -> tuple[list[str], list[str]]:
     # no sentence over 40 words in a letter (the user, 2026-10-05: long stacked sentences lose a recruiter)
     for c in data.get("cover_letter", []):
         if isinstance(c, dict) and str(c.get("source_id", ""))[:1] in ("C", "S"):
-            for sent in re.split(r"(?<=[.!?])\s+", str(c.get("text", ""))):
-                if len(sent.split()) > 40:
+            for sent in long_sentences(str(c.get("text", ""))):
                     errs.append(f"cover letter [{c['source_id']}] has a sentence of {len(sent.split())} words (limit 40): split it: \"{sent[:60]}...\"")
     # plain language and skim-ability for a recruiter (the user, 2026-10-05, after the Apple review)
     jargon = ("attack surface", "sibling codebase", "confused-deputy", "confused deputy", "xss", "ssrf", "idor", "gateway", "subscriber-push")

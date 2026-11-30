@@ -83,7 +83,7 @@ it. Do not tell them what you already found. Word limit 500 each; blunt; no prai
 > section or the page; (d) impact: lines that show attendance not effect ("briefed ..."), stacked clauses that need splitting; (e) each
 > section doing its own job (Profile = who and for what, Key achievements = outcomes not methods and not a copy of an experience
 > bullet, Experience = scope and method grouped by context, Skills = skill nouns only, consistent capitalisation and separators, all
-> seven rows); (f) static sections (Projects and writing, Volunteering, Education) present and every mentioned publication linked;
+> every master skills row); (f) static sections (Projects and writing, Volunteering, Education) present and every mentioned publication linked;
 > header location reads "Open to relocation"; (g) the letter reads like a letter (connected first-person prose, tied to the company),
 > not a CV paragraph, and adds something the CV does not. Report each: severity, exact quote, rule broken, the rewrite. Do not suggest new facts.
 

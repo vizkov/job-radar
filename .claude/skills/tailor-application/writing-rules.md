@@ -86,7 +86,7 @@ the long tail). Capitalisation: every word of a row label and of an item starts 
    phrase may appear in two of its lines ("large-scale systems" twice, the user, 2026-10-02); `cv_lint.py` warns (`cross_line_repeats`).
 7. **Strip what is implied.** "my own team", "(from other teams)", "the client's development teams confirmed" when
    "confirmed exploitable" is enough. Keep qualifiers only where dropping them makes the claim false.
-8. **Precise words.** `expedited deadline`, not `extended`, where that is what happened; "go-live fast approaching" for
+8. **Precise words.** `shortened deadline`, not `extended`, where that is what happened; "go-live fast approaching" for
    urgency. Use the user's own term for a fact, never the near-synonym.
 9. **Punctuation and form.** **Key achievements start with a capital after the label (the user, 2026-10-05: "Chained logic flaws: found" sat beside "AI security: Found" and nobody caught it); `cv_lint.py` now errors on a mix, and when you relabel a master achievement, copy its capital.** No dangling hyphen pairs ("passenger- and customer-data": write "passenger and customer data");
    no mixed list styles in one section (capitalisation, separators, ending full stops: decide once per section and keep it);
@@ -155,7 +155,7 @@ repetition, awkward constructions, whether a section is doing its job. Both run 
 Give this section to the copy editor only; the cold readers (ATS, recruiter, auditor) never see it. They must not re-propose rewrites of these choices; they may still report a decided line that causes a factual contradiction or a new problem. Problems no rule covers are never dropped: they are reported as "No rule yet" and the main session brings them to the user, who decides whether they become a rule.
 
 - "go-live fast approaching": the user's wording for urgency, used in the C03 letter block (B06 no longer carries it, 2026-11-30). P05 states the outcome only.
-- "expedited deadline" (S02, C10), never "extended" (B12 was removed from the master on 2026-10-02; the story stays).
+- "shortened deadline" (CV B29, the user, 2026-11-30, replacing "expedited deadline"; S02, C10), never "extended".
 - "around 50%" triage saving stated once ("onboarding its first set of assessors" was cut from P09 and B03 on 2026-10-02).
 - Skills rows, labels and item wording (K01-K08) as set on 2026-10-01 (K08, Standards and Protocols, added 2026-11-30): every row kept, `JavaScript, TypeScript (Node.js)`, no approach phrases, every word capitalised (2026-10-02). Do not rewrite the lists or drop rows.
 - E01 "graduate coursework, focused on adversarial AI/ML" (no degree is claimed; do not add one).

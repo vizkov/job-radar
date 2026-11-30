@@ -143,13 +143,17 @@ def short_link(url: str) -> str:
 def header_html(contact: dict, headline: str) -> str:
     loc = esc(contact.get("location", ""))
     email, phone = contact.get("email", ""), contact.get("phone", "")
-    line1 = [loc] if loc else []
+    line1 = []
     if email:
         line1.append(f'<a href="mailto:{esc(email)}">{esc(email)}</a>')
+    links = [u.strip() for u in contact.get("links", "").split(",") if u.strip()]
+    line2 = []
+    for u in links:   # email, LinkedIn, phone on top (the user, 2026-11-30); other links go below
+        (line1 if "linkedin.com" in u else line2).append(f'<a href="{esc(u)}">{esc(short_link(u))}</a>')
     if phone:
         line1.append(esc(phone))
-    links = [u.strip() for u in contact.get("links", "").split(",") if u.strip()]
-    line2 = [f'<a href="{esc(u)}">{esc(short_link(u))}</a>' for u in links]
+    if loc:
+        line2.append(loc)    # the location closes the contact block (the user, 2026-11-30)
     return (f'<h1>{esc(contact.get("name", ""))}</h1><div class="headline">{esc(headline)}</div>'
             f'<div class="contact">{"".join(f"<span>{p}</span>" for p in line1)}</div>'
             f'<div class="contact">{"".join(f"<span>{p}</span>" for p in line2)}</div><hr class="rule">')

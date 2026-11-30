@@ -271,7 +271,7 @@ def block(now: datetime, root: Path, *, radar_last: str, new_total: int, new_on_
         else:
             lines.append(f"  - CV review: gaps listed; {when('cv_review', now, root)} · ok")
     else:
-        lines.append("  - CV review: no recurring CV gaps · ok")
+        lines.append("  - CV review: too few new unmet requirements since the last one · ok")
     # JD packet cleanup: the SessionStart hook runs tools/jd_cleanup.py daily; this line makes a silent failure visible
     if is_due("jd_cleanup", now, root):
         due.append("jd_cleanup")

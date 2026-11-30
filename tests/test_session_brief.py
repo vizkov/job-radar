@@ -61,13 +61,25 @@ def test_counts_freshness_and_order(tmp_path):
 def test_health_checks(tmp_path):
     root = make_root(tmp_path, [row("a" * 16, "2026-10-04")], status="**Last run:** 2026-10-01\n"
                      "| alert_email | FAILED: RuntimeError: mail fetch failed: login | 0/0 |\n",
-                     scores=[{"key": str(i), "missing": ["CREST CCT"]} for i in range(3)])
+                     scores=[{"key": str(i), "company": f"Co {i}", "recommendation": "maybe", "missing": ["CREST CCT"],
+                             "scored_at": "2026-10-04T10:00:00+00:00"} for i in range(8)])
     (root / ".claude" / "skills" / "system-review").mkdir(parents=True)   # the weekly review is offered only where the skill exists
     text = brief(root, run_note="the last scheduled job-radar run ended 'failure'")
     assert "career docs missing: STAR stories, cover-letter blocks" in text
     assert "no scheduled run has completed for 4 days" in text and "ended 'failure'" in text
     assert "alert emails not working" in text and "System review" in text and "weekly system review due" not in text   # a cadence job now, not a Health line
-    assert "CV gaps across scored roles: CREST CCT (3)" in text
+    assert "CV gaps across scored roles: 8 apply/maybe roles" in text
+
+
+def test_cv_gaps_ignore_skips_duplicates_and_reviewed_roles(tmp_path):
+    def score(company, rec="maybe", at="2026-10-04T10:00:00+00:00"):
+        return {"company": company, "recommendation": rec, "missing": ["X"], "scored_at": at}
+    scores = {"a": score("One"), "b": score("One"), "c": score("Two", rec="skip"), "d": score("Three"),
+              "e": score("Four", at="2026-09-01T10:00:00+00:00")}
+    assert sb.new_cv_gaps(tmp_path, scores) == 3
+    cadence = sb.cadence
+    cadence.done("cv_review", tmp_path, now=datetime(2026, 10, 1))
+    assert sb.new_cv_gaps(tmp_path, scores) == 2
 
 
 def test_quiet_alert_emails_flagged(tmp_path):

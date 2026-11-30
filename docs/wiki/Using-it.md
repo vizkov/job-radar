@@ -113,7 +113,7 @@ Two more recurring jobs, the docs review and the weekly system review, exist onl
 | Inbox check | Claude, through the Gmail connector (read-only) | About once a day, when you have applications waiting for an answer |
 | LinkedIn post sweep | Claude, in your Chrome | About once a week, only if you switched it on |
 | Board views check | Claude | When you've changed a view in GitHub: Claude copies your layout into the saved design (your column order is never touched) |
-| CV review | Claude offers it in one line | At most once a week, while your scored roles keep showing the same CV gaps |
+| CV review | Claude offers it in one line | At most once a week, once 8 or more newly scored apply or maybe roles list requirements you do not meet |
 | Scoring-weight tuning | Claude, automatically | About once a week, one small step on one title keyword when your own scores justify it; Claude says so with a one-line undo |
 | Health check | Claude runs or offers it | Once a day, while the last run reports a source that stopped returning results |
 

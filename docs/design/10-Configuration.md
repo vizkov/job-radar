@@ -212,7 +212,7 @@ Contacts are in `profile/network.csv` (see [2](02-Architecture.md)).
 | `board.outside_tier1` | Off unless set. `{"min_title_weight": 3}` lets an employer not on your list reach the board when the role is Tier 1, its title carries a keyword worth 3+ title points, and in GB/NL the sponsor register says yes (`jobradar/board.py outside_tier1_ok`). Optional keys: `min_score` (Tier 1 score floor, e.g. 7) and `max_age_days` (e.g. 7); recruitment agencies and staffing firms are never let in (`is_agency`, `board.agency_words` / `board.agency_names` extend it) |
 | `workday_max_retries` | Retries per Workday request before a board fails (code default 8; `examples/config.json` sets 6). Read by `workday_paced.install()`, which replaces the library's request function with the paced one (see 5.2) |
 | `workday_min_interval` | Seconds between Workday requests, shared by all boards (2.0); doubles after each refusal |
-| `workday_search_terms` | Search terms run per board instead of crawling it (`security engineer`, `application security`) |
+| `workday_search_terms` | Search terms run per board instead of crawling it (default `security engineer`, `application security`; each added term costs more requests per board) |
 | `workday_max_pages` | Pages fetched per term (2; results are newest first) |
 | `workday_budget_seconds` | Run deadline in seconds (150) after which remaining boards are deferred, not failed |
 | `workday_cache_days` | How old a PC-fetched copy in `state/workday_jobs.json` may be and still be used when the runner is blocked (3) |

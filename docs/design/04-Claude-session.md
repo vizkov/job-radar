@@ -136,7 +136,7 @@ the brief with an undo line).
 9. **INBOX-CHECK:** applications awaiting an answer, when the inbox check is due.
 10. **Follow-ups due** and **system updates** (from steps 6 and 9 of `main()`).
 11. **Health:** `health_checks()` (missing career docs, alert emails failing or silent, runs not
-    completing, recurring CV gaps; the weekly review is a cadence job, not a Health line), `referral_notes()`, `calibration_notes()`
+    completing, new unmet requirements since the last CV review; the weekly review is a cadence job, not a Health line), `referral_notes()`, `calibration_notes()`
     (weekly automatic tier tuning, `tools/calibrate.py apply`, reported with an undo line) and
     `docs_review_note()`, which feeds the CADENCE block's "Docs review:" line rather than the health list
     (due once 10+ code files changed since the last review); then the
@@ -167,7 +167,7 @@ The jobs below are DUE when never run or older than the interval, and some also 
 | `views_check` | 24 | Claude, edits `VIEWS` to match the live views | the board's views differ from `VIEWS` | `cadence.py done views_check` |
 | `health` | 24 | Claude, `health` | the last run listed source problems | `cadence.py done health` |
 | `register_check` | none (due while roles wait) | Claude, `sponsorship-check` (WebSearch) | `register_check.pending` is not empty | no stamp: `register_check.py confirm` / `notfound` |
-| `cv_review` | 168 | Claude offers `cv-review` | the brief shows recurring CV gaps | `cadence.py done cv_review` |
+| `cv_review` | 168 | Claude offers `cv-review` | 8 or more apply/maybe roles with unmet requirements scored since the last review (duplicates counted once) | `cadence.py done cv_review` |
 | `jd_cleanup` | 48 | the SessionStart hook runs `tools/jd_cleanup.py` | always | `jd_cleanup.py` stamps itself |
 | `system_review` | 168 | Claude offers `system-review` | the maintainer-only skill exists in this copy | `cadence.py done system_review` |
 

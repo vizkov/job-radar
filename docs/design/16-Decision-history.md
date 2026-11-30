@@ -239,3 +239,9 @@ never skip it silently. A hook cannot drive Gmail or Chrome, so the block is the
     wait for the user's word. The deterministic steps a task itself needs still run: `jd_check.py tailor` and `render_resume.py` when the user
     asks for a PDF, and the master-clear gate (`master_drift.py status`). If the masters are not cleared and the user declines the check,
     clear them with `python tools/master_drift.py clear` only on their word. Say what was not checked when you hand work back.
+
+## 2026-11-30: the CV-gap trigger counts roles, not repeated wording
+
+The brief counted identical "missing" strings over every score, so its top gaps came from skipped roles and four cards of one ad.
+Wording rarely repeats between employers, so the trigger now counts apply/maybe roles with an unmet requirement scored since the
+last CV review (duplicates once; 8 or more offers the review). The same day `hn_hiring` got a source rank above alert emails.

@@ -548,6 +548,24 @@ def workflows_health(runner=run, now: datetime | None = None) -> str | None:
 
 # ---------------------------------------------------------------- checks
 
+CV_REVIEW_MIN_ROLES = 8   # new apply/maybe roles with an unmet requirement before a CV review is worth offering
+
+
+def new_cv_gaps(root: Path, scores: dict) -> int:
+    """Roles not scored skip, with an unmet requirement, scored since the last CV review. Duplicate cards of one ad (same
+    employer, same unmet lines) count once. Requirement wording rarely repeats between employers, so exact strings are
+    not compared (the user, 2026-11-30: the old count was mostly skipped roles and duplicate cards)."""
+    since = cadence.last("cv_review", root)
+    asks = set()
+    for key, s in scores.items():
+        missing = s.get("missing") or []
+        at = cadence._naive(s.get("scored_at", ""))
+        if not missing or s.get("recommendation") == "skip" or (since and (at is None or at <= since)):
+            continue
+        asks.add((str(s.get("company") or key).casefold(), tuple(sorted(missing))))
+    return len(asks)
+
+
 def health_checks(root: Path, now: datetime, rows: list[dict], scores: dict, last_run: str,
                   alert_row: str, run_note: str | None) -> list[str]:
     notes = []
@@ -576,10 +594,10 @@ def health_checks(root: Path, now: datetime, rows: list[dict], scores: dict, las
                 notes.append("no roles from alert emails in the last 7 days (normal right after setup; "
                              "if alerts have been arriving, the email layout may have changed: check health)")
     # the weekly system review is a cadence job now (tools/cadence.py `system_review`), no longer a Health line
-    missing_counts = Counter(m for s in scores.values() for m in s.get("missing", []))
-    common = [f"{safe(m, 60)} ({n})" for m, n in missing_counts.most_common(3) if n >= 3]
-    if common:
-        notes.append("CV gaps across scored roles: " + "; ".join(common) + " — offer the cv-review skill")
+    gaps = new_cv_gaps(root, scores)
+    if gaps >= CV_REVIEW_MIN_ROLES:
+        notes.append(f"CV gaps across scored roles: {gaps} apply/maybe roles with unmet requirements since the last "
+                     "CV review — offer the cv-review skill")
     return notes
 
 

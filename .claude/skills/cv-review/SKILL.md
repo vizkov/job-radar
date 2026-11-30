@@ -1,6 +1,6 @@
 ---
 name: cv-review
-description: Compare what the user's target roles keep asking for (from scored job descriptions) with their CV and career docs, and recommend CV improvements, missing evidence to write up, and certifications or skills worth pursuing. Use when the session brief shows recurring CV gaps, after a batch of scoring, or when the user asks how to strengthen their CV.
+description: Compare what the user's target roles keep asking for (from scored job descriptions) with their CV and career docs, and recommend CV improvements, missing evidence to write up, and certifications or skills worth pursuing. Use when the session brief shows new CV gaps, after a batch of scoring, or when the user asks how to strengthen their CV.
 ---
 
 # CV and career-docs review
@@ -32,4 +32,4 @@ Evidence first: every recommendation must point at real job descriptions the use
 5. **Report** the top 5 items: gap, how many target roles it affects, type, proposed action. Never add
    anything to the career docs the user hasn't confirmed is true.
 6. Stamp the cadence job: `python tools/cadence.py done cv_review` (the CADENCE block offers this review at most once a week,
-   while the brief shows recurring CV gaps).
+   while at least 8 apply/maybe roles with unmet requirements were scored since the last one).

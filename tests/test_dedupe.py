@@ -47,3 +47,8 @@ def test_anonymous_employers_never_merge():
           P("eures", "", "Security Engineer", "NL", {"NL"}, "u2")]
     ps[0].external_id, ps[1].external_id = "a", "b"
     assert len(group_postings(ps)) == 2
+
+
+def test_hn_hiring_link_is_preferred_over_alert_emails():
+    from jobradar.dedupe import SOURCE_RANK
+    assert SOURCE_RANK["hn_hiring"] < SOURCE_RANK["linkedin_email"]

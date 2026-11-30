@@ -88,7 +88,7 @@ Part of the [5. Code reference](05-Code-reference.md) (the index of every file a
 
 | Name | Is |
 |---|---|
-| `SOURCE_RANK` | Which source's link to prefer: ATS 0, careers page 1, public APIs 2–3, emails 4; any unknown source 9 (this currently includes `hn_hiring`, which therefore ranks below alert emails). |
+| `SOURCE_RANK` | Which source's link to prefer: ATS 0, careers page 1, public APIs 2–3, emails 4; any unknown source 9. |
 | `_GENDER` | Matches "(m/w/d)" style markers, removed from titles before comparing. |
 | `norm_title(title)` | Title without gender markers, lower-case, letters and digits only. |
 | `primary_country(countries)` | First country in priority order (then extras, then REMOTE-EU); anything else: the alphabetically first. |

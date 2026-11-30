@@ -20,7 +20,7 @@ These are used from page 2 on, before their full entries further down. One line 
 | **Masters** | The three career documents `profile/career/master_resume.md`, `stories.md` and `cover_blocks.md`. Every tailored CV and letter is built only from their lines. |
 | **Cleared** | The masters are "cleared" when they passed the `master-update` consistency check exactly as they are now (a SHA-256 stamp in `profile/career/.master_cleared`). `jd_check.py tailor` refuses to build an application until they are. |
 | **Network company** | A company where `profile/network.csv` lists someone the user knows. Such companies are asked for referrals first and get extra attention in sweeps. |
-| **Dream company** | An employer the user alone names in `discovery.linkedin_posts.dream_companies` (at most 10; consulting ones in `dream_consulting`, at most 5). Searched first in every sweep, with or without a contact. |
+| **Dream company** | An employer the user alone names in `discovery.linkedin_posts.dream_companies` (at most 10; consulting ones in `dream_consulting`, at most 5). Has its own share of every sweep (`sweep_quotas`), least recently covered first, with or without a contact. |
 | **Sweep** | One `post-discovery` pass: a capped set of LinkedIn post searches and careers-page reads in the user's Chrome, planned by `tools/sweep_plan.py`. |
 | **Intake** | The one code path (`jobradar/intake.py`) that a role added by hand goes through, applying the same filters as the daily run ([5.2](05-2-Package.md#jobradarintakepy-roles-that-arrive-by-hand)). |
 | **origin** | A `matches.csv` column: blank for roles the daily run found, `manual` for a hand-added role that passed the filters, `manual-override:<reasons>` when the user overrode a filter. |

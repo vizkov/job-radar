@@ -34,7 +34,7 @@ applied to are never moved: those are your decisions.
 
 **Skipped or Rejected roles lose their tailored application.** If a role you skip or get rejected from has a folder in
 `profile/applications/` (the CV and cover letter Claude built), Claude deletes that folder and tells you. The job description
-and the score are kept. Roles you applied to, or that are at Interview or Offer, keep theirs.
+and the score are kept. Cards at Applied, Interview or Offer keep theirs. That means a rejection removes the folder of a role you did apply to, including when the move was automatic. Claude commits the removal, so a folder that had been saved to your repository can be restored: ask Claude.
 
 **Skipped cards are archived once a day.** The first time you open a session each day, cards in the
 Skipped stage are archived (up to 40 a day; a bigger backlog clears over the next days). Archiving

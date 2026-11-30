@@ -69,7 +69,7 @@ Step 4b of `tailor-application`. `prep <folder>` renders only the text of the va
 the user's request) adds draft **C**, an Opus draft from the ad alone with placeholder facts; it was dropped from the default after two runs in which it gave nothing the session could
 use. The writer runs as part of tailoring without asking (`prep` only writes files); the four readers start only after the user says yes, once for the drafts and once for the PDFs
 (CLAUDE.md rule 12). The session spawns every agent with one line, "Read and follow <brief path>", so no long prompt passes through the conversation. The readers see the drafts under
-letters and are not told which is the tailored one; each writes its report next to the drafts and replies with it. `pdf <folder>` (run after the writer has written draft B) renders A's real PDFs and B's sample PDFs (`experiment/pdf_B`, never leaves the scratch folder) and converts both to text with `pdftotext` so the readers judge structure as well as content; a CV-only application (no `cover_letter` in `tailored.json`) renders and reads no letter. `status <folder>` lists which files exist. The session then fixes A (only
+letters and are not told which is the tailored one; each writes its report next to the drafts and replies with it. `pdf <folder>` (run after the writer has written draft B) renders A's real PDFs and B's sample PDFs (`experiment/pdf_B`, never leaves the scratch folder) and converts both to text with `pdftotext` so the readers judge structure as well as content; a CV-only application (an empty `cover_letter` list in `tailored.json`) renders and reads no letter. `status <folder>` lists which files exist. The session then fixes A (only
 what the stories and rules back), validates, renders the PDFs, and runs the same checks and the four readers again on the PDFs. Why: two real applications (Anthropic, Cloudflare)
 showed the tailored draft carried claims the stories did not support and phrases that echoed the ad; the readers' reports are judgement, so every finding is checked against the stories first.
 
@@ -107,7 +107,7 @@ Building the pages:
 
 | Function | Does |
 |---|---|
-| `experience_structure()` | Groups every `B` line by its master heading (company block with city and dates, roles under it; a four-part heading `Title — Company — City — Dates` is its own company). |
+| `experience_structure()` | Groups the experience headings, including ones with no bullet (`Career.experience_headings`), and every `B` line under them: company block with city and dates, roles under it (two-part `Title — dates` or three-part headings); a four-part heading `Title — Company — City — Dates` is its own company. |
 | `resume_html()` | `P` lines under "Summary" become the profile paragraph, "Key achievements" lines get their bold label, the tailored `K` lines (a `Skills` section in `tailored.json`; every master `K` line if none were chosen) become the skills grid, `E` and volunteering lines get right-aligned years. |
 | `cover_html()` | Merges `C01`+`C02` into the opening, lists the middle blocks as bullets titled from their master heading (an "(optional)" block becomes a sub-point of the block before it), puts `C12`-`C14` after them; the role title and company come from `data/matches.csv` by the key. |
 | `render_pdfs()` | Writes `resume.pdf` and `cover_letter.pdf`. |
@@ -204,9 +204,9 @@ Structure checks:
 
 | Function | Does |
 |---|---|
-| `master_issues()` | The header rules for the master CV (no relocation destination, no Medium link). |
+| `master_issues()` | Lints the master CV: every P, B and C line, the skill rows, C sentences over 40 words (an error), and the header (no relocation destination, no Medium link). |
 | `tailored_issues()` | The section rules (below), plus the errors and warnings from the functions above. |
-| `is_company_level()` | Whether a master heading is a company-level one (another heading has three or more parts and names the same company). |
+| `is_company_level()` | Whether a master heading is a company-level one: it has three or more parts and a two-part "Title — dates" heading follows it, or another heading of three or more parts names it as the company. |
 | `sid_is_role()` | Whether a line is a `B` bullet under a job (not Projects or Volunteering), for the depth-floor check. |
 
 What `tailored_issues()` enforces: static lines (projects, volunteering, education) present and verbatim; every skills row present; each role at its depth floor (3 bullets, or all if the master has fewer); a Key achievement that restates an experience bullet (warning). A master bullet of a role left out of the CV is an error unless `tailored.json` carries `"dropped": {id: "no JD match: ..."}` for it (roles with more than 5 master bullets may drop down to 5 freely; `jd_check.py` allows the optional `dropped` field). Skills capitalisation (every word) lives in the masters, not in the lint.

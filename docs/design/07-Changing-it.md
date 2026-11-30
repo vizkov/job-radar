@@ -44,7 +44,7 @@ commit. In the maintainer's copy the post-commit hook publishes to the template.
    `gh project field-create` and refresh `profile/board.json` with `_read_fields()`.
 3. Decide who sets it: `fill_new()` (from the role's `matches.csv` row or the issue body) or
    `set_role_fields()` (from a skill). The scheduled run can't set fields; if the data
-   comes from `radar.py`, pass it as a label or in the issue body.
+   comes from `radar.py`, put it in a `matches.csv` column and have `fill_new()` read it (cards carry no data labels).
 4. Add it to the relevant views' `fields` in `VIEWS`.
 
 ## Add or change a board view

@@ -10,7 +10,7 @@ Claude's; a few are yours), and how to pause, stop or take access back.
 | A **GitHub account** | Your copy of job-radar and your board live there | free |
 | A **Claude Pro or Max** plan, with **Claude Code** installed (the free Claude plan doesn't include Claude Code) | Claude operates everything. No separate API account or key | your plan |
 | **git**, **Python 3.13** and GitHub's **`gh`** tool on your computer | Claude uses them to run job-radar for you. git saves your changes to GitHub; job-radar's own scripts are written in Python, and Claude runs them on your computer for scoring, board updates and PDFs (you never run them yourself); `gh` is how Claude talks to your GitHub account | free |
-| *Optional:* **Chrome** with the **Claude in Chrome** extension | Only if you want Claude to pre-fill application forms | free |
+| *Optional:* **Chrome** with the **Claude in Chrome** extension | If you want Claude to pre-fill application forms, read careers pages that block scripts, or use any of the LinkedIn opt-ins | free |
 | *Optional:* a **Gmail** account for job-alert emails | Only if you want LinkedIn/Indeed/Glassdoor jobs included | free |
 
 **Installing them** (works on Windows, macOS and Linux; on Windows use PowerShell or Windows Terminal). After each

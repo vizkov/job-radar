@@ -88,7 +88,7 @@ Part of the [5. Code reference](05-Code-reference.md) (the index of every file a
 
 | Name | Is |
 |---|---|
-| `SOURCE_RANK` | Which source's link to prefer: ATS 0, careers page 1, public APIs 2–3, emails 4; any unknown source 9. |
+| `SOURCE_RANK` | Which source's link to prefer: ATS 0, careers page 1, public APIs 2–3, emails 4; any unknown source 9 (this currently includes `hn_hiring`, which therefore ranks below alert emails). |
 | `_GENDER` | Matches "(m/w/d)" style markers, removed from titles before comparing. |
 | `norm_title(title)` | Title without gender markers, lower-case, letters and digits only. |
 | `primary_country(countries)` | First country in priority order (then extras, then REMOTE-EU); anything else: the alphabetically first. |
@@ -211,7 +211,7 @@ docstring holds the four rules for any AI step.
 | `ID_RE`, `_LINE_ID`, `_HEADING_ID` | `[B07]`-style IDs, on bullet lines (`- [B07] …`) or headings (`## [S01] …`). |
 | `EMAIL_RE`, `URL_RE`, `PHONE_RE` | Contact-detail patterns, shared with `jd_check.py`. |
 | `Item` | One line: `id`, `text`, `section`, `context` (the role heading it sits under). |
-| `Career` | `contact` (front matter), `items` (ID → Item), `raw_text`; `has(id)`, `contact_tokens()` (every email/URL/phone the user wrote). |
+| `Career` | `contact` (front matter), `items` (ID → Item), `raw_text`, `experience_headings` (every `##` line under `# Experience`); `has(id)`, `contact_tokens()` (every email/URL/phone the user wrote). |
 | `career_dir()` | `profile/career` (else `examples/career`). |
 | `MASTER_FILES`, `CLEARED_FILE`, `masters_digest()`, `masters_cleared()`, `clear_masters()` | The "masters are clean" stamp: the three masters' hash, recorded by `master_drift.py clear` after the `master-update` check and required by `jd_check.py tailor`. |
 | `_front_matter(text)` | Splits `---`-delimited `key: value` lines from the body. |

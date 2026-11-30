@@ -366,7 +366,7 @@ def resume_html(data: dict, career, contact: dict) -> str:
             if not label:   # the entry name lives in the master heading, so the line itself need not repeat it
                 parts = career.items[i].context.split(" — ")
                 label = parts[1] if len(parts) > 1 else parts[0]
-            rows.append(dated_entry(f'<b>{esc(label)}</b>: {esc(rest.rstrip("."))}', year))
+            rows.append(dated_entry(f'<b>{esc(label)}</b>: {esc(rest)}', year))
         out.append('<h2>Volunteering</h2><div class="edu">' + "".join(rows) + "</div>")
 
     edu = [(i, t) for i, t in chosen if i[0] == "E"]

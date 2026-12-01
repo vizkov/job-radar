@@ -52,8 +52,8 @@ description: Build a tailored, ATS-safe CV and cover letter for one role from th
      "responsible AI", and NIST CSF, COBIT, certifications or tools they haven't used stay missing. In the hand-over, list
      the terms you converged and the ones you left missing and why.
    - **Page fit.** Static sections (Projects and writing, Volunteering, Education) are never cut; **every master bullet of a role stays unless it matches nothing in the JD at all** (the user, 2026-10-02: a relevant bullet was dropped to fit the page). Page fit is not a reason: fit two pages by shortening wording, then dropping a bullet that restates a Key achievement; if that is not enough, tell the user and ask, never cut a relevant experience bullet. A bullet that truly matches nothing is recorded in `tailored.json` as `"dropped": {"B11": "no JD match: <what the JD asks for that this line does not touch>"}`; `cv_lint.py` (so `jd_check.py tailor`) errors on any dropped master bullet without that reason, except bullets above the cap of 5 per role. All seven Skills rows stay. Tell the user exactly which lines you dropped and why.
-   - **Bullet order inside a role follows the master** (the user's order, 2026-09-30: Consultant = the four-flaws finding first (the user, 2026-11-10, after a recruiter reader flagged the people-management lead), then oversight of the 8 assessors, coaching them, the
-     triage script; Staff Consultant = the appointment to lead, the AI threat models, oversight of the bank team); drop bullets, don't reshuffle them. The CV carries only job-title dates (the user's rule, 2026-09-30): no dates inside bullets. **Education years and volunteering years are exempt** (they are standard and stay); reviewers must not flag them, and neither may you.
+   - **Bullet order inside a role follows the master** (the user's order, 2026-09-30: Consultant = the four-flaws finding first (the user, 2026-11-10, after a recruiter reader flagged the people-management lead), then oversight of the assessors, coaching them, the
+     triage script; Staff Consultant = the appointment to lead, the threat models, oversight of the team); drop bullets, don't reshuffle them. The CV carries only job-title dates (the user's rule, 2026-09-30): no dates inside bullets. **Education years and volunteering years are exempt** (they are standard and stay); reviewers must not flag them, and neither may you.
    - Skills must appear somewhere in the career docs.
    - Put the strongest evidence for the JD's must-haves first; drop irrelevant lines; keep it to what fits
      two pages.
@@ -86,7 +86,7 @@ description: Build a tailored, ATS-safe CV and cover letter for one role from th
    - A line that says "the bank", "the same bank", "the client" or "the team" needs its referent introduced *earlier in that same document*. Tailoring
      reorders and drops lines, so a reference that worked in the master can dangle. Fix by reordering (put the paragraph that names the bank first) or by
      swapping the phrase for a generic noun ("a global financial institution"). Add no facts, and no numbers: the checker rejects a number the line
-     didn't have, so "Fortune 100" cannot be added to a line that lacks it.
+     didn't have, so a descriptor the master lacks cannot be added to a line that lacks it.
    - Everything the letter claims in its opening (C01) must be backed by a line in the CV. If the CV dropped the supporting line (e.g. technical oversight of a
      team), drop the clause from the letter, or restore the line.
    - The masters stay as the user's logs; fix these in the tailored file, not in `master_resume.md`.

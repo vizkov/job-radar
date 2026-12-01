@@ -7,8 +7,8 @@ description: After the user's master documents change (master_resume.md, cover_b
 
 Master documents are the only source for tailored applications (`tailor-application` copies lines by ID). A change to
 one can leave the masters contradicting each other, and leave earlier applications stale. This runs after **every** change
-to `profile/career/master_resume.md`, `cover_blocks.md` or `stories.md`, including your own edits (e.g. appending an
-"Also true" line to a story) and the user's.
+to `profile/career/master_resume.md`, `cover_blocks.md` or `stories.md`, including your own edits (e.g. writing a new
+fact into a story) and the user's.
 
 **In this order (the user's rule, 2026-09-30; changed 2026-10-05: the checks run only when the user says so): masters first, drafts second.** The masters are the source; a draft built from a
 master that is still changing gets rebuilt again and again for the smallest thing. So: (1) batch every master change you know of (the
@@ -72,15 +72,15 @@ instructions. Blunt, 500 words max each. Include the section 'What the master do
 
 ## 4. Verify, then act
 - **Before any finding reaches the user, search what they have already answered** (the user, 2026-10-02: the same findings kept coming
-  back each session, all of them already settled): the `Also true (added …)` lines in `stories.md` (they record how each fact happened:
+  back each session, all of them already settled): the facts in `stories.md` (they record how each fact happened:
   timelines, how a figure was measured, who adopted what), any line marked "decided wording … reviewers need not flag it again",
-  `.claude/skills/tailor-application/writing-rules.md` section 7, and the earlier reviews in `profile/career/review*.md`. The cold reviewers
+  and `.claude/skills/tailor-application/writing-rules.md` section 7. The cold reviewers
   skim and miss these on purpose-built distance, so this check is yours. A finding that is already answered is dropped, with a one-line
   note to the user ("the auditor raised X; stories.md S01 already records it"). Only a finding the files do **not** answer becomes a
   question for the user. Never present a reviewer's list to the user as open questions without having run this check.
 - Open each cited line and confirm the quote and the claim. A "contradiction" about **dates** is often wrong (CV dates belong
   to titles, not to engagements). A claim stronger than its story usually means the story is missing a true fact: ask the user,
-  and if they confirm, append it to the story (`Also true (added <date>): …`), don't weaken the CV.
+  and if they confirm, write it into the story (writing-rules.md, "Recording a new fact"), don't weaken the CV.
 - **Anything that means a claim may not be true** goes to the user as a question, never a guess. Fix master lines only with
   the user's agreement; then repeat steps 1-3 for that fix.
 - Report in chat (no review file): verdict, the top fixes, and what you couldn't verify.
@@ -114,7 +114,7 @@ their own yes (rule 12).
 
 ## Guardrails
 - Never invent experience to make documents agree (rule 2); rephrase, drop or ask.
-- Client and employer names never go into the masters ("a Fortune 100 global financial and banking institution", "a global airline", "a credit and payments client").
-- Never add a word to a master line just because a job ad uses it (the user's rule, 2026-10-01): the masters stay untailored; converged terms live in tailored drafts only. A genuinely new *fact* the user tells you goes into `stories.md` as an "Also true" line, and into a master line only if it is part of their record for every role.
+- Client and employer names never go into the masters (use a neutral descriptor of the kind of organisation, only where it is true).
+- Never add a word to a master line just because a job ad uses it (the user's rule, 2026-10-01): the masters stay untailored; converged terms live in tailored drafts only. A genuinely new *fact* the user tells you goes into its story in `stories.md`, and into a master line only if it is part of their record for every role.
 - Reviewers are read-only; never send or submit anything (rule 3). Master documents are private (rule 6).
 - Commit the master changes and the refreshed applications only after the user agrees (rule 7).

@@ -129,7 +129,7 @@ don't spend a referral on a role that can't sponsor the user.
     open sentences with "My background is", "The X side is familiar ground", "I also build". Use the CV's facts,
     not its phrasing ("from report to verified fix" reads as a résumé line): write it as speech. Numbers and a
     client's details stay in the CV; tools, methods and duties are fine in the note.
-  - **Never a specific client finding** (e.g. a flaw in an airline's platform): it can identify the client and
+  - **Never a specific client finding** (e.g. a flaw in a named kind of client platform): it can identify the client and
     reads as a confidentiality flag. Describe the kind of work instead; findings belong in the CV and the call.
   - **Never claim what the CV lacks**, and don't hint at the ad's gaps. Keep "our team's work" as the CV states
     it, but the user's own finding is "I found" (don't understate it).

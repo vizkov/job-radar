@@ -96,7 +96,8 @@ freshest Tier 1 roles, since applying early matters to this user.
   (`board.outside_tier1_ok`).
 - `static_profile: true`: the CV Profile is the master's, unchanged. The headline is master `P00` verbatim; the header
   location is "Open to relocation". Tailor from `profile/career/`, never from another application's `tailored.json`; facts the
-  user adds go into `stories.md` as "Also true" lines.
+  user adds are written into the matching story in `stories.md`, replacing what they supersede (`writing-rules.md`,
+  "Recording a new fact"); never appended as notes.
 - **Masters:** after a change, offer `master-update` (rule 12). Clear with `python tools/master_drift.py clear` only after a
   check with nothing left to fix, or on the user's word if they decline; `jd_check.py tailor` refuses until then. A story or
   CV change also means reviewing the blocks `cover_sync.py status` lists, then `done`. Offer the general resume

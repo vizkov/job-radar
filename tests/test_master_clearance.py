@@ -97,3 +97,10 @@ def test_submitted_applications_are_listed_not_checked(tmp_path, monkeypatch, ca
     monkeypatch.setattr(sys, "argv", ["master_drift.py", "--all"])
     master_drift.main()
     assert "role-applied: STALE" in capsys.readouterr().out          # --all restores the full check
+
+
+def test_appended_notes_flagged_only_in_folded_stories():
+    from tools.master_drift import appended_notes
+    text = ("## [S01] a\n### Added notes\n- Also true (added x): old\n"
+            "## [S02] b\n**Result:** ok\nAlso true (added y): new\n## [S03] c\nclean\n")
+    assert appended_notes(text) == ["S02"]

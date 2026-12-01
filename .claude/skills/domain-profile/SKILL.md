@@ -23,7 +23,7 @@ The first run (2026-10-20, payments) found five defensible areas that were in no
    them apart.
 4. Turn answers into the user's own wording. Narrow, never widen: "key vaults" is not "HSMs"; "reviewed" is not "built"; testing a
    system is not scoping it. Show the draft lines and get a yes before writing anything.
-5. On the user's yes: append "Also true (added <date>, the user)" lines to the matching story in `stories.md`. If the user wants a CV
+5. On the user's yes: write the facts into the matching story in `stories.md` (`tailor-application/writing-rules.md`, "Recording a new fact"). If the user wants a CV
    line, add a master bullet with the next free ID (domain-neutral wording; it must read true on a non-domain role too), and say it
    in one line. These are master changes: the `master-update` gates apply (rule 12: offer the consistency check, never run it unasked).
 6. Write or update `profile/domains.json` (schema: `tools/domain_profile.py` docstring and the file itself): one entry per domain with
@@ -38,5 +38,5 @@ The first run (2026-10-20, payments) found five defensible areas that were in no
 - `score-roles`: add one "domain fit" line citing the IDs (met / partial / none). It can lower confidence but never raises a band.
 - Never claim anything under `not_claimed`; a cover letter that needs it asks the user first.
 
-Rules: nothing the user did not say; no client names anywhere (the bank and the credit and payments client are descriptors); a
+Rules: nothing the user did not say; no client names anywhere (descriptors only, and only true ones); a
 strength is a judgement and a domain can be `thin` or absent: say so plainly.

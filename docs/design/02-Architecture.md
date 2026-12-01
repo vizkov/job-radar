@@ -154,7 +154,7 @@ doesn't match `PRIVATE`.
 | `data/verified_boards.csv` | Per board: fetched OK?, jobs total, jobs in target countries | `verify_boards.py` | Claude (diagnosis) |
 | `data/coverage_report.csv` | Per target: VERIFIED or why not, kept/rejected boards | `verify_boards.py` | `discover_boards.py`, Claude |
 | `boards.json` | `[{companies, ats, slug, url}]`: the boards the `ats` source polls | `verify_boards.py` | `sources/ats.py` |
-| `digests/YYYY-MM-DD.md`, `latest.md` | Human-readable run report, grouped by tier and company | `radar.py` | Claude |
+| `digests/YYYY-MM-DD.md`, `latest.md` | Human-readable run report, grouped by tier and company; dated files older than `cleanup.digest_days` (30; 0 keeps all) are deleted by each run | `radar.py` | Claude |
 | `digests/status.md` | Counts and source health (no job titles) | `radar.py` | `board_sync.py status` (→ the "Radar status" issue), `session_brief.py` |
 
 ### Local only (never committed)

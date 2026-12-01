@@ -29,6 +29,7 @@ import argparse
 import difflib
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -44,6 +45,12 @@ MASTER_FILES = ("master_resume.md", "cover_blocks.md", "stories.md")
 SIMILAR = 0.90
 LOG = ROOT / "data" / "pipeline_log.jsonl"
 SUBMITTED = {"Applied", "Interview", "Offer", "Rejected"}   # stages that mean the application was sent
+
+
+def appended_notes(text: str) -> list[str]:
+    """IDs of folded stories (no "### Added notes" heading) that carry an appended "Also true" note."""
+    return [m.group(1) for chunk in re.split(r"(?m)^(?=## \[S)", text)
+            if (m := re.match(r"## \[(S\d+)\]", chunk)) and "### Added notes" not in chunk and "Also true (" in chunk]
 
 
 def stages(log: Path | None = None) -> dict[str, str]:
@@ -130,6 +137,10 @@ def main() -> int:
     if args.action == "clear":
         if stale := cover_blocks_stale():
             print(cover_sync_message(stale))
+            return 1
+        stories = career_dir() / "stories.md"
+        if stories.exists() and (ids := appended_notes(stories.read_text(encoding="utf-8"))):
+            print(f"appended notes in {', '.join(ids)}: write each fact into the story's sections (writing-rules.md, 'Recording a new fact')")
             return 1
         print(f"masters recorded as cleared ({clear_masters()[:12]}): run this only after the master-update check found nothing left to fix")
         return 0

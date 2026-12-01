@@ -22,7 +22,7 @@ plain language; do the typing yourself.
    aviation, cloud platform… or none). If none, skip this step; `domains.json` is optional and tiering/scoring work without it.
    For each sector run the `domain-profile` quiz (`.claude/skills/domain-profile/quiz.md`; if the sector has no bank yet, write one
    there in the same plain-words style) **while you are still building the masters**: every "yes" goes straight into the story or
-   CV bullet as ordinary text, not as an "Also true" patch after the fact. Nobody writes down work they do not know counts, so this
+   CV bullet as ordinary text, not as a patch appended after the fact. Nobody writes down work they do not know counts, so this
    is the cheapest moment to find it. Then, once the masters exist and have IDs, run `domain-profile` steps 6-7 to write
    `profile/domains.json` (evidence IDs, `lead_ids`, `not_claimed`) and `python tools/domain_profile.py validate`. The file cannot be
    written earlier: `validate` checks every ID against the masters. Same rules as the skill: nothing the user did not say, show the

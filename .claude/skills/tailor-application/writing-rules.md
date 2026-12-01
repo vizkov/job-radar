@@ -109,7 +109,7 @@ the long tail). Capitalisation: every word of a row label and of an item starts 
     "scripting ability", "scanning tools" or "familiar with frameworks". A bullet reads verb + named tool + object ("Automated exploit revalidation in Python"), and a
     certificate is named in full. `cv_lint.py` warns on the vague phrases. **Only names the stories back:** advice written for other candidates (Splunk,
     CrowdStrike, MITRE ATT&CK, Jira, Security+ ...) is a pattern, never a list to paste. If an ad names a tool, standard or certificate the masters don't mention,
-    do not add it: list it in the hand-over and ask the user whether they have really used or hold it; if yes it goes into `stories.md` as an "Also true" line first.
+    do not add it: list it in the hand-over and ask the user whether they have really used or hold it; if yes it goes into its story in `stories.md` first ("Recording a new fact", below).
     The converse: no soft-skill filler ("team player", "strong communication", "detail-oriented", "passionate about"): the claim filters nothing and proves nothing;
     the evidence (a result with a number or an audience) does the job. `cv_lint.py` warns on the common phrases in Profile, bullets and Skills.
     Keyword matching ranks and searches more than it auto-rejects: never bend a fact to chase a term.
@@ -170,11 +170,20 @@ Give this section to the copy editor only; the cold readers (ATS, recruiter, aud
 - Skills items may converge to JD terms in drafts (see section 2); row headings stay.
 - The RSUs are not on the CV (2026-10-02: stories and cover letters only). The ACE Award is on the CV in P12 as the team's award (the user, 2026-11-30). Do not flag either again.
 
-## 8. Already answered in earlier sessions (main session: check `stories.md` "Also true" lines before asking the user anything)
+## Recording a new fact in `stories.md`
+
+- Put the fact inside the story section it belongs to (Situation, Task, Action, Result, Lesson, a probe answer, or "Related facts"), and
+  rewrite whatever it supersedes. Keep the user's wording, plus any limit they set ("not claimed", "not recorded").
+- Do not append "Also true (added ...)" notes or leave superseded text behind: git history holds the old versions and dates. Keep a date
+  only when it is part of the fact.
+- Layout: a blank line between labelled paragraphs, one bullet per sentence in long ones.
+- A story that still has an "### Added notes" heading is not folded yet. `master_drift.py clear` refuses an "Also true" note in any other story.
+
+## 8. Already answered in earlier sessions (main session: check `stories.md` before asking the user anything)
 
 The user said (2026-10-01) that re-asking these wastes their time. Reviewers without context will keep raising them; verify against the stories, and answer from the record.
 
-- The timeline of technical oversight (8 assessors mid-2025 to mid-2026, bank team of 4 from August 2026), quality assurance and performance reviews for the bank team, the 100+ assessments and who highlighted what, the renewals and the account timeline: `stories.md` S01, S09 "Also true".
+- The timeline of technical oversight (8 assessors mid-2025 to mid-2026, bank team of 4 from August 2026), quality assurance and performance reviews for the bank team, the 100+ assessments and who highlighted what, the renewals and the account timeline: `stories.md` S01, S09.
 - The live exploit demonstrations (the VPs saw them; "where useful" was dropped 2026-10-01), the previous vendor's review, "6.5+ years" (P01 and C01, 2026-11-30): the user's approved wording; not open questions.
 - "Interviewed 10+ candidates" was removed (no story; 2026-10-01). Do not re-add it.
 - Around 50% triage saving: accepted as written.

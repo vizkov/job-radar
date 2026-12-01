@@ -182,3 +182,14 @@ def test_a_retitled_listing_is_recorded_once_unless_the_old_title_has_a_card():
     assert radar.follow_retitles([senior], {senior.key}, seen, rows, carded, "2026-01-12") == []
     assert seen[lead.key] == "2026-01-12"                              # the card is not left to look closed
     assert radar.follow_retitles([lead], set(), seen, rows, set(), "2026-01-12") == []     # unchanged title
+
+
+def test_purge_digests_keeps_recent_and_named_files(tmp_path, monkeypatch):
+    tmp_path = tmp_path / "digests"
+    tmp_path.mkdir()
+    monkeypatch.setattr(radar, "DIGESTS", tmp_path)
+    for name in ("2026-10-31.md", "2026-11-01.md", "2026-12-01.md", "latest.md", "status.md"):
+        (tmp_path / name).write_text("x", encoding="utf-8")
+    assert radar.purge_digests("2026-12-01", 0) == 0
+    assert radar.purge_digests("2026-12-01", 30) == 1
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["2026-11-01.md", "2026-12-01.md", "latest.md", "status.md"]

@@ -446,6 +446,17 @@ def write_alert_hits(results, today: str, keep_days: int = 45) -> int:
     return len(rows)
 
 
+def purge_digests(today: str, keep_days: int = 30) -> int:
+    """Delete dated digests older than keep_days (0 or less keeps all). latest.md and status.md are never touched."""
+    if keep_days <= 0:
+        return 0
+    cutoff = (date.fromisoformat(today) - timedelta(days=keep_days)).isoformat()
+    old = [p for p in DIGESTS.glob("*.md") if re.fullmatch(r"\d{4}-\d{2}-\d{2}", p.stem) and p.stem < cutoff]
+    for p in old:
+        p.unlink()
+    return len(old)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dry-run", action="store_true", help="fetch and print the digest; write nothing")
@@ -502,6 +513,7 @@ def main(argv=None):
     (DIGESTS / f"{today}.md").write_text(digest, encoding="utf-8")
     (DIGESTS / "latest.md").write_text(digest, encoding="utf-8")
     (DIGESTS / "status.md").write_text(status_md, encoding="utf-8")
+    purge_digests(today, int((CONFIG.get("cleanup") or {}).get("digest_days", 30)))
     save_queue(STATE / "board_queue.json", queue)
     # Roles on the board that no source has listed for a while are probably closed. Skipped on
     # runs where a source failed or many units errored, so an outage can't "close" everything.

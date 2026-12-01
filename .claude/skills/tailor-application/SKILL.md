@@ -28,8 +28,8 @@ description: Build a tailored, ATS-safe CV and cover letter for one role from th
    edit the master heading (the `tailored.json` heading is only for the review text and the checker's 80-character limit).
    **Domain (the user, 2026-10-20: fintech):** if `python tools/domain_profile.py status` is current and the role's sector is in a domain of `profile/domains.json`, `python tools/domain_profile.py lead <sector>` lists the IDs to put first within each section and to lead the letter's story with; selection and order only (static headline, rule 11 and the `not_claimed` list still hold). Stale or missing: say so and offer the `domain-profile` skill.
    **Header location** is always `Bangalore, India · Open to relocation` (no destination; the user's rule, 2026-10-01). No per-copy `location` field. The header carries no blog links.
-   **Facts the user tells you** (a fuller version of an event, how something came about) are appended to `stories.md` as an
-   "Also true (added <date>)" line on that story, in their words, so the CV, letter and stories agree.
+   **Facts the user tells you** (a fuller version of an event, how something came about) are written into that story in `stories.md`, in their
+   words (writing-rules.md, "Recording a new fact"), so the CV, letter and stories agree.
    Note: JSON schema for the file:
    ```json
    {"key": "<ref>",
@@ -53,7 +53,7 @@ description: Build a tailored, ATS-safe CV and cover letter for one role from th
      the terms you converged and the ones you left missing and why.
    - **Page fit.** Static sections (Projects and writing, Volunteering, Education) are never cut; **every master bullet of a role stays unless it matches nothing in the JD at all** (the user, 2026-10-02: a relevant bullet was dropped to fit the page). Page fit is not a reason: fit two pages by shortening wording, then dropping a bullet that restates a Key achievement; if that is not enough, tell the user and ask, never cut a relevant experience bullet. A bullet that truly matches nothing is recorded in `tailored.json` as `"dropped": {"B11": "no JD match: <what the JD asks for that this line does not touch>"}`; `cv_lint.py` (so `jd_check.py tailor`) errors on any dropped master bullet without that reason, except bullets above the cap of 5 per role. All seven Skills rows stay. Tell the user exactly which lines you dropped and why.
    - **Bullet order inside a role follows the master** (the user's order, 2026-09-30: Consultant = the four-flaws finding first (the user, 2026-11-10, after a recruiter reader flagged the people-management lead), then oversight of the 8 assessors, coaching them, the
-     triage script; Staff Consultant = the appointment to lead, the airline threat models, oversight of the bank team); drop bullets, don't reshuffle them. The CV carries only job-title dates (the user's rule, 2026-09-30): no dates inside bullets. **Education years and volunteering years are exempt** (they are standard and stay); reviewers must not flag them, and neither may you.
+     triage script; Staff Consultant = the appointment to lead, the AI threat models, oversight of the bank team); drop bullets, don't reshuffle them. The CV carries only job-title dates (the user's rule, 2026-09-30): no dates inside bullets. **Education years and volunteering years are exempt** (they are standard and stay); reviewers must not flag them, and neither may you.
    - Skills must appear somewhere in the career docs.
    - Put the strongest evidence for the JD's must-haves first; drop irrelevant lines; keep it to what fits
      two pages.

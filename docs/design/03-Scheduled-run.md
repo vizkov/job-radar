@@ -174,6 +174,7 @@ jobs is therefore not "broken". A whole-source crash is tracked as unit `*`.
 ```python
 seen = {k: v for k, v in seen.items() if v >= cutoff}   # forget keys unseen for 120 days
 write digests/<today>.md, digests/latest.md, digests/status.md
+delete dated digests older than cleanup.digest_days (default 30)
 save_queue(...)
 stale check (below)
 write state/seen.json, state/health.json

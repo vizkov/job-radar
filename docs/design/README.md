@@ -21,7 +21,7 @@ reference.
 | 6 | [Tests](06-Tests.md) | How the tests are organised, what each covers, how they stay offline and isolated |
 | 7 | [Changing it](07-Changing-it.md) | Recipes: add a source, a setting, a board field or view, a skill, a dependency |
 
-## Deep dives (8–15: read when you need them)
+## Deep dives (8–16: read when you need them)
 
 | # | Page | Covers |
 |---|---|---|

@@ -158,7 +158,7 @@ jobs is therefore not "broken". A whole-source crash is tracked as unit `*`.
   source table. Every third-party string goes through `md()` (escapes Markdown) and every
   link through `md_url()` (only http/https).
 - `select_for_board()` picks new groups for the board: tiers in `config.board.tiers`
-  (only `baseline_tiers` on the first run), and only companies on the list, plus Tier 1 roles of unlisted employers that pass `outside_tier1_ok`, when `board.outside_tier1` is set (`jobradar/board.py`). It returns nothing unless `board.enabled` is true (default false).
+  (only `baseline_tiers` on the first run), and only companies on the list, plus Tier 1 roles of unlisted employers that pass `outside_tier1_ok`, when `board.outside_tier1` is set (`jobradar/board.py`). It returns nothing unless `board.enabled` is true (default false in code; `examples/config.json` ships it as true, so a fresh copy has it on).
 - `register_holds()` picks the new roles that pass the unlisted-employer rule except for the GB/NL sponsor register. They get
   no card; they are written to `state/register_check.csv` until Claude looks up the legal name (`tools/register_check.py`,
   the `sponsorship-check` skill) and either confirms it, which queues the card, or records it as not found.

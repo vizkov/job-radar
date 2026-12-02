@@ -57,7 +57,7 @@ Two steps start it; Claude does the rest and pauses when it needs you. The few c
       GitHub → Settings → Applications → Authorized OAuth Apps → GitHub CLI → Revoke
       (this logs `gh` out entirely; log in again with `gh auth login` if you still need it).
    3. **Three questions with a default of no.** Claude asks whether to let it read LinkedIn job
-      pages when scoring, whether it may look up a missing posted date on LinkedIn, and whether you want job-alert emails. Both are explained below
+      pages when scoring, whether it may look up a missing posted date on LinkedIn, and whether you want job-alert emails. Each is explained below
       ([LinkedIn consent](#linkedin-consent-the-four-opt-ins),
       [job-alert emails](#optional-job-alert-emails-linkedin-indeed-glassdoor)); say no to any of them and setup is still complete.
 3. **Make the manual clicks** (checklist below). Claude tells you in chat when each one is due; the first, board auto-add, comes right after your board is created.

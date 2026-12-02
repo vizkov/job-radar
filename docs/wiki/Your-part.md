@@ -68,7 +68,7 @@ jobs appear.
 
 ### Your manual clicks: one checklist
 
-GitHub gives Claude no way to do these three, so they are yours. Claude tells you the exact menu items when each is due.
+GitHub gives Claude no way to do these three kinds of click, so they are yours. (Sorting and grouping are set once per view.) Claude tells you the exact menu items when each is due.
 
 - [ ] **Board auto-add (once, right after Claude creates your board).** Open the board → **⋯ →
   Workflows → Auto-add to project**, set the filter to `is:issue label:role`, and turn

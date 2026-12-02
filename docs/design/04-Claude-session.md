@@ -104,15 +104,7 @@ background JD fetch for the auto-score roles, and `calibration_notes()` may run
 `calibrate.py apply`, which **rewrites the tier weights in `profile/config.json`** (reported in
 the brief with an undo line).
 
-**Lines in the brief that Claude must act on** (all built in `brief()` unless noted):
-
-- **AUTO-SCORE:** score these refs as the last job of the session, starting from `python tools/session_brief.py --score-pick`.
-- **SPONSOR-CHECK:** live apply/maybe cards with no sponsorship verdict; run `sponsorship-check` on them.
-- **REFERRAL-ROUTE:** live apply/maybe cards at a company where the user knows someone and nothing is asked yet; name the contact and offer `referrals`.
-- **INBOX-CHECK:** applications await an answer and the inbox check is due; run `inbox-check`.
-- **MAIL lines** (from `app_mail.brief_lines()`): replies the daily mail scan found, most urgent first ([4.10](#410-reading-replies-inbox-check)).
-- **Follow-up due:** a card that has been Applied for 14+ days with no change.
-- **CADENCE block:** every recurring job, when it last ran, and which are DUE. The jobs, intervals and stamps are in one table: [CADENCE: the recurring jobs](#cadence-the-recurring-jobs).
+**Lines Claude must act on** are items 3 (AUTO-SCORE), 4 (SPONSOR-CHECK, REFERRAL-ROUTE), 5 (CADENCE), 9 (INBOX-CHECK) and 10 (follow-ups) below, plus the MAIL lines (from `app_mail.brief_lines()`, [4.10](#410-reading-replies-inbox-check)). Each is explained once, in its item.
 
 1. **Header and run state:** the generated-at line, a warning if the `git pull` failed, and the
    last scheduled run.
@@ -157,14 +149,14 @@ The CADENCE block lists every recurring job on its own line with "last ran" and 
 overdue job visible; it does not run it. Stamps are appended to `state/cadence.jsonl` (committed, `merge=union`, newest stamp per job wins, so they follow the repo between devices); only `jd_cleanup` (it trims this machine's files) and the one-off reminders stay local, in `work/`.
 
 The jobs below are DUE when never run or older than the interval, and some also need a trigger. Two exceptions: `auto_score` and
-`views_check` are DUE whenever their trigger holds (the interval is not consulted), and `register_check` has no interval.
+`views_check` are DUE whenever their trigger holds (their interval is shown in the block but **not consulted**), and `register_check` has no interval. Work that recurs but has no CADENCE line (calibration, archive, auto-reject, board fill, the PC tasks) is in [Other recurring or automatic work](#other-recurring-or-automatic-work-not-cadence-jobs) below; the GitHub workflows are on [page 3](03-Scheduled-run.md#35-the-two-other-workflows).
 
 | Job | Interval (hours) | Who runs it | DUE only when | Stamp |
 |---|---|---|---|---|
 | `inbox_check` | 20 | Claude, `inbox-check` (Gmail connector) | an application is Applied or Interview | `cadence.py done inbox_check` |
 | `post_discovery` | 168 | Claude, `post-discovery` (Chrome) | `discovery.linkedin_posts.enabled` is true | `cadence.py done post_discovery` |
-| `auto_score` | 4 | Claude, `score-roles`, run last | a board card is unscored or the AUTO-SCORE pick is not empty | `cadence.py done auto_score` |
-| `views_check` | 24 | Claude, edits `VIEWS` to match the live views | the board's views differ from `VIEWS` | `cadence.py done views_check` |
+| `auto_score` | 4 (display only) | Claude, `score-roles`, run last | a board card is unscored or the AUTO-SCORE pick is not empty | `cadence.py done auto_score` |
+| `views_check` | 24 (display only) | Claude, edits `VIEWS` to match the live views | the board's views differ from `VIEWS` | `cadence.py done views_check` |
 | `health` | 24 | Claude, `health` | the last run listed source problems | `cadence.py done health` |
 | `register_check` | none (due while roles wait) | Claude, `sponsorship-check` (WebSearch) | `register_check.pending` is not empty | no stamp: `register_check.py confirm` / `notfound` |
 | `cv_review` | 168 | Claude offers `cv-review` | 8 or more apply/maybe roles with unmet requirements scored since the last review (duplicates counted once) | `cadence.py done cv_review` |
@@ -183,13 +175,7 @@ Lines with their own rule, not in `JOBS`:
 
 Scoring is printed last in the block on purpose: the other jobs (sweeps, inbox) add roles, and scoring runs after them.
 
-The scheduled GitHub workflows (they run without the user; `workflows_health()` in the brief reports when they lag):
-
-| Workflow | Schedule (UTC) | Timeout | Does |
-|---|---|---|---|
-| `radar.yml` | cron `23 0,4,8,12,16,20 * * *` (six times a day; GitHub drops or delays many of them, and a local task `tools/trigger_radar.ps1` fills gaps) | 60 min | finds roles, scans the mailbox, opens issues, updates the status issue |
-| `registers.yml` | cron `23 4 * * 1` (Mondays 04:23) | 15 min | refreshes the UK and NL sponsor registers; reported when not succeeded in 9 days |
-| `verify.yml` | cron `13 3 1 * *` (1st of the month 03:13) | 120 min | re-verifies ATS boards into `boards.json`; reported when not succeeded in 35 days |
+The scheduled GitHub workflows (`radar.yml`, `registers.yml`, `verify.yml`: schedule, timeout, what each does, and when `workflows_health()` reports them as lagging) are in one table on [page 3, 3.5](03-Scheduled-run.md#35-the-two-other-workflows).
 
 ### Other recurring or automatic work (not CADENCE jobs)
 

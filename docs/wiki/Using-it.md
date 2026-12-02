@@ -77,6 +77,18 @@ do?" or type `/manual` (it's generated from the system itself).
 
 ## What happens without you
 
+### Defaults on a fresh copy
+What is on or off before you change anything (ask Claude to switch any of these; your own copy may differ):
+
+| Behaviour | Default | What it does |
+|---|---|---|
+| Automatic scoring | **On**, 8 roles per session | Spends your Claude allowance at the end of a session. Ask Claude to turn it off to spend it yourself |
+| Unanswered applications become Rejected | **Off** | When on (a number of days), an Applied card with no reply moves to Rejected, and its tailored CV and cover letter folder is deleted (job description and score are kept) |
+| LinkedIn job-page, date, referral and hiring-post reads | **Off**, each asked separately at setup or when first needed | Read-only, in your own logged-in Chrome |
+| Archiving Skipped cards | **On**, once a day at session start | Moves Skipped cards (and Rejected after 30 days) off the live board; the issue and score stay |
+| Weekly tier tuning | **On** | One small step on one title keyword when your scores justify it; Claude says so with a one-line undo |
+| Scheduled tasks on your computer (Workday fetch, late-run starter) | **Not installed** | Optional and Windows only; nothing installs them unless you ask. Without them, Workday companies show as failing in the status card |
+
 Six times a day (at 00:23, 04:23, 08:23, 12:23, 16:23 and 20:23 UTC, i.e. Coordinated Universal Time; ask Claude for your local times; GitHub sometimes skips or delays a slot, which is why there are six) job-radar
 checks for new roles and adds them
 to your board as **New** cards: Tier 1 and 2, at companies on your list. When you next

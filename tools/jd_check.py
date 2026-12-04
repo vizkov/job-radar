@@ -227,6 +227,20 @@ def _planted(text: str, allowed: set[str]) -> list[str]:
     return [f for f in found if f not in allowed]
 
 
+def headline_not_from_p00(head: str, p00: str) -> str:
+    """The headline picks values from master P00 (the user, 2026-12-05: P00 lists every value the user can claim; the
+    tailor picks the ones the JD asks for): same wording, same order, joined with ' · '. '' when fine or P00 has one value."""
+    master = [v.strip() for v in p00.split("·") if v.strip()]
+    if len(master) < 2:
+        return ""
+    picked = [v.strip() for v in head.split("·")]
+    if any(v not in master for v in picked):
+        return f"headline must pick values from master P00 (joined with ' · '), not new wording: {[v for v in picked if v not in master]}"
+    if [master.index(v) for v in picked] != sorted({master.index(v) for v in picked}):
+        return "headline values must keep master P00's order and not repeat"
+    return ""
+
+
 def check_tailor(data: dict, career: Career) -> tuple[list[str], list[str]]:
     """Returns (errors, warnings)."""
     errs, warns = [], []
@@ -258,6 +272,8 @@ def check_tailor(data: dict, career: Career) -> tuple[list[str], list[str]]:
         errs.append(f"headline contains contact details/links you didn't write: {bad}")
     elif (names := new_names(head, career.raw_text)):
         errs.append(f"headline names things not in your career docs: {names}")
+    elif career.has("P00") and (bad_head := headline_not_from_p00(head, career.items["P00"].text)):
+        errs.append(bad_head)
 
     def check_line(where: str, item, kinds: set[str]) -> None:
         if not isinstance(item, dict) or not ({"source_id", "text"} <= set(item) <= {"source_id", "text", "label"}):

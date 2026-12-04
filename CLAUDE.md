@@ -94,7 +94,7 @@ freshest Tier 1 roles, since applying early matters to this user.
 - **Unlisted employers:** `board.include_outside` stays false. `board.outside_tier1` (on in the user's copy) boards only a
   Tier 1, high-title-weight, high-score, recent, non-agency role with a sponsor-register yes in GB/NL
   (`board.outside_tier1_ok`).
-- `static_profile: true`: the CV Profile is the master's, unchanged. The headline is master `P00` verbatim; the header
+- `static_profile: true`: the CV Profile is the master's, unchanged. The headline picks values from master `P00` (same wording and order, at most 120 characters; the general resume takes the first that fit); the header
   location is "Open to relocation". Tailor from `profile/career/`, never from another application's `tailored.json`; facts the
   user adds are written into the matching story in `stories.md`, replacing what they supersede (`writing-rules.md`,
   "Recording a new fact"); never appended as notes.

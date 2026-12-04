@@ -22,6 +22,12 @@ def test_user_reported_phrases_are_errors():
     assert not errs("S01", "a RAG workflow I built")[:0]
 
 
+def test_glued_words_warn_but_product_names_pass():
+    assert any("run together" in w for w in cv_lint.line_issues("B35", "per-clientOIDC scopes")[1])
+    assert any("run together" in w for w in cv_lint.line_issues("K03", "Trust-BoundaryAnalysis")[1])
+    assert not any("run together" in w for w in cv_lint.line_issues("K09", "Sender-Constrained Tokens (DPoP), mTLS, CloudWatch")[1])
+
+
 def test_my_own_is_a_warning_not_an_error():
     assert not errs("B05", "the assessment team of 4, my own team, reviewing")
     assert cv_lint.line_issues("B05", "the assessment team of 4, my own team, reviewing")[1]

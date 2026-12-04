@@ -135,7 +135,7 @@ the long tail). Capitalisation: every word of a row label and of an item starts 
 
 `tools/cv_lint.py` (run by `jd_check.py tailor` and by `master-update`) finds the mechanical violations of sections 2-4.
 The fourth reviewer of `application-review` (the copy editor) reads for everything the lint cannot: tone, tense, register,
-repetition, awkward constructions, whether a section is doing its job. Both run on every application and on every master change.
+repetition, awkward constructions, whether a section is doing its job. Both run on every application and on every master change. Words run together ("per-clientOIDC", "Trust-BoundaryAnalysis", the user, 2026-12-04) are a lint warning: a lowercase letter directly followed by a capital inside a word, unless it is a real product name in `CAMEL_OK` in `cv_lint.py`.
 
 ## 6. Sources checked on 2026-10-01 (and where they agree or differ)
 

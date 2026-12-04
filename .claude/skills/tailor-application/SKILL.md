@@ -33,7 +33,7 @@ description: Build a tailored, ATS-safe CV and cover letter for one role from th
    Note: JSON schema for the file:
    ```json
    {"key": "<ref>",
-    "headline": "master P00, verbatim (static, never retitled per role)",
+    "headline": "values picked from master P00, same wording and order, joined with ' · ', at most 120 characters",
     "sections": [{"heading": "Summary", "bullets": [{"source_id": "P01", "text": "..."}]},
                  {"heading": "Experience — <Employer> (<dates>)", "bullets": [{"source_id": "B03", "text": "..."}]},
                  {"heading": "Certifications", "bullets": [{"source_id": "E01", "text": "..."}]}],
@@ -74,7 +74,7 @@ description: Build a tailored, ATS-safe CV and cover letter for one role from th
      The CV must fit **two pages** and the cover letter **one**: cut the least relevant bullets (a bullet
      that duplicates a Key achievement goes first) and make `C12` (why this company) the first paragraph to drop. The letter and the CV must not read alike (`writing-rules.md` section 1).
    **Read the CV and letter as a copy editor before validating**: no meta-commentary, no chat-style clauses, no repeated phrases, one tense per bullet, bullets grouped by context.
-   - Headline: **static (the user, 2026-10-05)**: copy master `P00` verbatim into `headline` and never retitle it per role or per JD; the Profile and Skills carry the convergence.
+   - Headline: **picked from P00 (the user, 2026-12-05, replacing the verbatim rule of 2026-10-05)**: master `P00` lists every value the user can claim; pick the ones the JD asks for (about 4 to 6, at most 120 characters), keep P00's wording and order, join with ` · `, and never retitle or add a value P00 lacks (`jd_check.py tailor` enforces it). List the picked and left-out values in the hand-over; the Profile and Skills carry the rest of the convergence.
    - Visa sponsorship: the CV header (from `master_resume.md`'s `location`) does not say "Requires visa sponsorship" by default;
      the user decides per application (often after a referral or a first conversation). Ask before adding it to `location` for that
      copy; the cover letter block `C13` states it either way. An ATS screening filter may reject on the phrase; a recruiter may want it.

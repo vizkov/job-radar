@@ -6,7 +6,7 @@
 
 profile/general-resume/settings.json says which line IDs appear, in what order, and holds the approved shortenings. Each
 shortening remembers the master line it was cut from: when that line changes, the shortening is dropped, the new master
-text is used and the build says so. The headline is always master P00. The masters must be cleared (master_drift.py).
+text is used and the build says so. The headline is the first values of master P00 that fit 120 characters. The masters must be cleared (master_drift.py).
 """
 from __future__ import annotations
 
@@ -30,6 +30,17 @@ def fingerprint(text: str) -> str:
     return hashlib.sha256(" ".join(text.split()).encode("utf-8")).hexdigest()[:16]
 
 
+def general_headline(p00: str, limit: int = 120) -> str:
+    """The first values of master P00 (joined with ' · ') that fit the headline limit."""
+    out = ""
+    for v in [v.strip() for v in p00.split("·") if v.strip()]:
+        nxt = f"{out} · {v}" if out else v
+        if len(nxt) > limit:
+            break
+        out = nxt
+    return out or p00[:limit]
+
+
 def compose(settings: dict, career) -> tuple[dict, dict, list[str]]:
     """(tailored.json data, settings with stale shortenings removed, notes). Raises KeyError for an ID the master lost."""
     wanted = [i for _, ids in settings["sections"] for i in ids]
@@ -45,7 +56,7 @@ def compose(settings: dict, career) -> tuple[dict, dict, list[str]]:
     sections = [{"heading": h, "bullets": [{"source_id": i, "text": shorten[i]["text"] if i in shorten else career.items[i].text}
                                            for i in ids]} for h, ids in settings["sections"] if ids]
     achieved = [b["text"] for s in sections for b in s["bullets"] if career.items[b["source_id"]].section == "Key achievements"]
-    data = {"key": "0" * 16, "headline": career.items["P00"].text, "sections": sections,
+    data = {"key": "0" * 16, "headline": general_headline(career.items["P00"].text), "sections": sections,
             "skills": settings.get("skills", []), "cover_letter": [],
             "highlight": [p for p in settings.get("highlight", []) if any(p in t for t in achieved)]}
     notes += [f"{sid}: shortened (approved wording)" for sid in shorten if sid in wanted]

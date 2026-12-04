@@ -188,3 +188,13 @@ def test_letter_jargon_and_wall_of_text_are_warnings():
     warns = check(d)[1]
     assert any("terms a recruiter may not know" in w for w in warns)
     assert any("aim for about 100" in w for w in warns)
+
+
+def test_headline_picks_from_p00_in_order():
+    p00 = "Application Security · Threat Modelling · AI Security · Cloud Security"
+    f = jd_check.headline_not_from_p00
+    assert f("Threat Modelling · Cloud Security", p00) == ""
+    assert f("Threat Modelling · Cloud Security · Zero Trust", p00)
+    assert f("Cloud Security · Threat Modelling", p00)
+    assert f("Cloud Security · Cloud Security", p00)
+    assert f("anything goes", "Single Value") == ""

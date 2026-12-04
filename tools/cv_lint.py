@@ -36,6 +36,8 @@ BANNED = [
 # Only in prose lines (P, B, C, S): the acronym belongs in Skills.
 RAG_PROSE = re.compile(r"\(RAG\)|\bRAG\b")
 STACKED_HEDGE = re.compile(r"\b(about|around|approximately|roughly)\b", re.I)
+# Product and technology names that really are camel-cased; any other lowercase-to-uppercase join is two words run together.
+CAMEL_OK = {"AppSec", "CloudWatch", "DPoP", "GenAI", "JavaScript", "LiteLLM", "TypeScript", "UltraViolet", "WebRTC", "mTLS", "SaaS", "HackerOne", "GitHub", "GitLab", "LinkedIn", "OAuth", "OpenAPI", "GraphQL", "DevOps", "DevSecOps", "PostgreSQL", "MySQL", "MongoDB", "NodeJS", "PowerShell", "SonarQube", "CrowdStrike", "SentinelOne", "ServiceNow", "BitLocker", "OpenAI", "ChatGPT", "SecOps", "AppSec", "iOS", "macOS", "eBPF", "OpenID", "OpenSSL", "ThreatModeler", "IriusRisk", "BurpSuite"}
 LABEL_ONLY = re.compile(r"^\s*(?:\w+\s+){0,2}briefed\b", re.I)
 MEDIUM = re.compile(r"medium\.com", re.I)
 # Soft-skill filler (the user's rule, 2026-10-01): every CV says it, a filter matches nothing on it, and only evidence counts.
@@ -82,6 +84,9 @@ def line_issues(sid: str, text: str) -> tuple[list[str], list[str]]:
         warns.append(f"[{sid}] soft-skill filler (team player, strong communication ...): say what the person did, or cut it")
     if sid[0] in "PBK" and (m := VAGUE.search(text)):
         warns.append(f"[{sid}] vague category (\"{m.group(0)}\"): name the tool, standard, language or certificate, if the stories back it")
+    for tok in re.findall(r"[A-Za-z][A-Za-z0-9]*", re.sub(r"https?://\S+", " ", text)):
+        if re.search(r"[a-z][A-Z]", tok) and tok not in CAMEL_OK:
+            warns.append(f"[{sid}] \"{tok}\" looks like two words run together (missing space): fix it, or add a real product name to CAMEL_OK")
     if len(STACKED_HEDGE.findall(text)) >= 2:
         warns.append(f"[{sid}] two hedges (about/around) in one line: state the figure once")
     if sid[0] in "PB" and re.search(r"\bcomparable\b", text, re.I) and not re.search(r"\b(usual|typical|normal|than|compared|versus|vs)\b", text, re.I):

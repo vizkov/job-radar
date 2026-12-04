@@ -26,6 +26,7 @@ def test_lines_come_from_the_master_and_a_current_shortening_applies():
     c = career()
     data, kept, notes = gr.compose(settings(gr.fingerprint(c.items["B02"].text)), c)
     assert data["headline"] == "Security Engineer"
+    assert gr.general_headline("A · B · " + "C" * 120) == "A · B"
     assert [b["text"] for s in data["sections"] for b in s["bullets"]] == ["Impact: found four flaws.", "Led threat modelling."]
     assert data["highlight"] == ["four flaws"] and "B02" in kept["shorten"] and any("B02" in n for n in notes)
 

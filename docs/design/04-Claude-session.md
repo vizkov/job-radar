@@ -291,7 +291,7 @@ The `tailored.json` contract:
 
 ```text
 {"key": "<the role's ref: 16 hex characters>",
- "headline": "1-120 chars, no contact details, no names not in the career docs (by convention the master P00 line, unchanged)",
+ "headline": "1-120 chars, no contact details, no names not in the career docs, values picked from master P00 in its order (jd_check enforces)",
  "sections": [{"heading": "1-80 chars",
                "bullets": [{"source_id": "P/B/E/K id", "text": "1-450 chars, or no longer than its own master line"}]}],
  "skills": ["each must appear in the career docs"],

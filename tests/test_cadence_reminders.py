@@ -58,3 +58,17 @@ def test_stamps_sync_through_the_ledger_and_newest_wins(tmp_path):
     ledger = (tmp_path / "state" / "cadence.jsonl").read_text(encoding="utf-8")
     assert "inbox_check" in ledger and "jd_cleanup" not in ledger
     assert cadence.last("jd_cleanup", tmp_path) == datetime(2026, 11, 17, 11, 0)
+
+
+def test_post_sweep_interval_can_be_slowed_in_config(tmp_path):
+    from datetime import timedelta
+    now = datetime(2026, 12, 5, 12)
+    cadence.done("post_discovery", tmp_path, now=now - timedelta(days=10))
+    assert cadence.is_due("post_discovery", now, tmp_path)                    # default: 7 days
+    (tmp_path / "profile").mkdir()
+    cfg = tmp_path / "profile" / "config.json"
+    cfg.write_text('{"discovery": {"linkedin_posts": {"every_days": 30}}}', encoding="utf-8")
+    assert not cadence.is_due("post_discovery", now, tmp_path)               # slowed to 30 days
+    assert cadence.is_due("post_discovery", now + timedelta(days=21), tmp_path)
+    cfg.write_text('{"discovery": {"linkedin_posts": {"every_days": "soon"}}}', encoding="utf-8")
+    assert cadence.is_due("post_discovery", now, tmp_path)                    # bad value: default

@@ -103,9 +103,23 @@ def done(name: str, root: Path = ROOT, now: datetime | None = None) -> str:
     return f"{name}: stamped {at} UTC"
 
 
+def _hours(name: str, root: Path = ROOT) -> float:
+    """Hours before a job is due again. The post sweep can be slowed in the user's own config
+    (`discovery.linkedin_posts.every_days`, default 7); every other job uses JOBS."""
+    if name == "post_discovery":
+        try:
+            cfg = json.loads((root / "profile" / "config.json").read_text(encoding="utf-8"))
+            days = float(cfg["discovery"]["linkedin_posts"]["every_days"])
+            if days >= 1:
+                return days * 24
+        except (OSError, ValueError, KeyError, TypeError):
+            pass   # no profile, no key, or a bad value: the default
+    return JOBS[name]
+
+
 def is_due(name: str, now: datetime, root: Path = ROOT) -> bool:
     at = last(name, root)
-    return at is None or now - at >= timedelta(hours=JOBS[name])
+    return at is None or now - at >= timedelta(hours=_hours(name, root))
 
 
 def when(name: str, now: datetime, root: Path = ROOT, fallback: datetime | None = None) -> str:
